@@ -1,0 +1,733 @@
+COMMAND ['/opt/homebrew/bin/nvc', '--std=2008', '-a', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/r5_probe_pkg.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/ram.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/db_fsm.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rising_edge_detector.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/processing_elements.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/relu.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/arg_max.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/inference_handler.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd']
+COMMAND ['/opt/homebrew/bin/nvc', '--std=2008', '-e', '-gNUM_IMAGES=16', '-gDEBOUNCE_BITS=4', '-gCORE_TIMEOUT=30000', 'top_tb']
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Note: while elaborating instance LABELS_ROM
+         > /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:214
+   Note: generic ADDR_WIDTH => 8
+   Note: generic DATA_WIDTH => 4
+   Note: generic DEPTH => 256
+   Note: generic READ_TYPE => "D"
+   Note: generic MEM_FILE => "../imports/sim_data/labels.mem"
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+COMMAND ['/opt/homebrew/bin/nvc', '--std=2008', '-r', 'top_tb', '--exit-severity=error']
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: (init): NUMERIC_STD.TO_SIGNED: vector truncated
+   Function TO_SIGNED [INTEGER, NATURAL return UNRESOLVED_SIGNED] at lib/ieee.08/numeric_std-body.vhdl:3099
+   Function INIT_ROM [STRING return ROM_TYPE] at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:71
+   Process (init) at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd:80
+** Warning: 0ms+0: NUMERIC_STD."=": metavalue detected, returning FALSE
+   Function "=" [UNRESOLVED_UNSIGNED, NATURAL return BOOLEAN] at lib/ieee.08/numeric_std-body.vhdl:1862
+   Process :top_tb:u0:start_debouncer:_p2 at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/db_fsm.vhd:67
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_SIGNED return INTEGER] at lib/ieee.08/numeric_std-body.vhdl:3053
+   Port conversion at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:88
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_SIGNED return INTEGER] at lib/ieee.08/numeric_std-body.vhdl:3053
+   Port conversion at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:89
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_SIGNED return INTEGER] at lib/ieee.08/numeric_std-body.vhdl:3053
+   Port conversion at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:90
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_SIGNED return INTEGER] at lib/ieee.08/numeric_std-body.vhdl:3053
+   Port conversion at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:91
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_SIGNED return INTEGER] at lib/ieee.08/numeric_std-body.vhdl:3053
+   Port conversion at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:92
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_SIGNED return INTEGER] at lib/ieee.08/numeric_std-body.vhdl:3053
+   Port conversion at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:93
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_UNSIGNED return NATURAL] at lib/ieee.08/numeric_std-body.vhdl:3024
+   Process :top_tb:u0:hidden_ram:_p1 at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/ram.vhd:66
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_UNSIGNED return NATURAL] at lib/ieee.08/numeric_std-body.vhdl:3024
+   Process :top_tb:u0:hidden_ram:_p2 at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/ram.vhd:67
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_UNSIGNED return NATURAL] at lib/ieee.08/numeric_std-body.vhdl:3024
+   Process :top_tb:u0:w1_rom:_p0 at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom.vhd:153
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_UNSIGNED return NATURAL] at lib/ieee.08/numeric_std-body.vhdl:3024
+   Process :top_tb:u0:w1_rom:_p0 at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom.vhd:154
+** Warning: 0ms+1: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_UNSIGNED return NATURAL] at lib/ieee.08/numeric_std-body.vhdl:3024
+   Process :top_tb:u0:hidden_ram:_p2 at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/ram.vhd:67
+** Note: 4495ns+0: R5 hidden[0] got=435 expected=435 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 8435ns+0: R5 hidden[1] got=236 expected=236 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 12375ns+0: R5 hidden[2] got=205 expected=205 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 16315ns+0: R5 hidden[3] got=233 expected=233 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 20255ns+0: R5 hidden[4] got=81 expected=81 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 24195ns+0: R5 hidden[5] got=105 expected=105 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 28135ns+0: R5 hidden[6] got=415 expected=415 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 32075ns+0: R5 hidden[7] got=144 expected=144 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 36015ns+0: R5 hidden[8] got=405 expected=405 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 39955ns+0: R5 hidden[9] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 43895ns+0: R5 hidden[10] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 47835ns+0: R5 hidden[11] got=64 expected=64 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 51775ns+0: R5 hidden[12] got=492 expected=492 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 55715ns+0: R5 hidden[13] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 59655ns+0: R5 hidden[14] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 63595ns+0: R5 hidden[15] got=21 expected=21 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 67535ns+0: R5 hidden[16] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 71475ns+0: R5 hidden[17] got=110 expected=110 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 75415ns+0: R5 hidden[18] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 79355ns+0: R5 hidden[19] got=107 expected=107 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 83295ns+0: R5 hidden[20] got=221 expected=221 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 87235ns+0: R5 hidden[21] got=61 expected=61 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 91175ns+0: R5 hidden[22] got=156 expected=156 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 95115ns+0: R5 hidden[23] got=452 expected=452 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 99055ns+0: R5 hidden[24] got=121 expected=121 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 102995ns+0: R5 hidden[25] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 106935ns+0: R5 hidden[26] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 110875ns+0: R5 hidden[27] got=440 expected=440 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 114815ns+0: R5 hidden[28] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 118755ns+0: R5 hidden[29] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 122695ns+0: R5 hidden[30] got=127 expected=127 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Failure: 126635ns+0: R5 hidden mismatch image=0 index=31 got=215 expected=218
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63

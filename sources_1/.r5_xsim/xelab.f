@@ -1,0 +1,3 @@
+-generic_top "NUM_IMAGES=16"
+-generic_top "DEBOUNCE_BITS=4"
+-generic_top "CORE_TIMEOUT=30000"

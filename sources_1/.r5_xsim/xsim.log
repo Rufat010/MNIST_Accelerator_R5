@@ -1,0 +1,19 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Tue Dec  1 01:29:17 2026
+# Process ID: 18752
+# Current directory: C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/.r5_xsim
+# Command line: xsim.exe -mode tcl -source {xsim.dir/r5_snapshot/xsim_script.tcl}
+# Log file: C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/.r5_xsim/xsim.log
+# Journal file: C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/.r5_xsim\xsim.jou
+# Running On: Ridvan_ItiliDev, OS: Windows, CPU Frequency: 2688 MHz, CPU Physical cores: 12, Host memory: 16573 MB
+#-----------------------------------------------------------
+source xsim.dir/r5_snapshot/xsim_script.tcl
+# xsim {r5_snapshot} -autoloadwcfg -tclbatch {C:\Users\ridva\Desktop\rufat_fpga\MNIST_Accelerator-R5-handoff\MNIST_Accelerator-R5\sources_1\.r5_xsim\run.tcl}
+Time resolution is 1 ps
+source {C:UsersidvaDesktopufat_fpgaMNIST_Accelerator-R5-handoffMNIST_Accelerator-R5sources_1.r5_xsimun.tcl}
+couldn't read file "C:UsersidvaDesktopufat_fpgaMNIST_Accelerator-R5-handoffMNIST_Accelerator-R5sources_1.r5_xsimun.tcl": no such file or directory
+xsim% 

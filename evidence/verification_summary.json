@@ -1,0 +1,16 @@
+{
+  "simulator": "NVC 1.23.0 (LLVM 23.1.1)",
+  "clock_period_ns": 10,
+  "debounce_bits": 4,
+  "images": 256,
+  "hidden_checks": 16384,
+  "logit_checks": 2560,
+  "prediction_matches": 256,
+  "label_matches": 253,
+  "latency_cycles_min": 25557,
+  "latency_cycles_max": 25557,
+  "latency_definition": "Clock edge accepting core start_pulse to clock edge registering top-level valid; button debounce excluded",
+  "simulated_time_us_at_100MHz": 255.57,
+  "hardware_timing_status": "Not measured; Vivado and board unavailable",
+  "runtime_warnings": "Numeric_std metavalue warnings at initialization only, before synchronous reset; no warnings after time zero"
+}

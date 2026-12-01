@@ -1,0 +1,79 @@
+COMMAND ['C:/Users/ridva/Desktop/rufat_fpga/Vivado/2023.2/bin\\xvhdl.BAT', '--2008', 'C:\\Users\\ridva\\Desktop\\rufat_fpga\\MNIST_Accelerator-R5-handoff\\MNIST_Accelerator-R5\\sim_1\\new\\r5_probe_pkg.vhd', 'C:\\Users\\ridva\\Desktop\\rufat_fpga\\MNIST_Accelerator-R5-handoff\\MNIST_Accelerator-R5\\sources_1\\new\\rom.vhd', 'C:\\Users\\ridva\\Desktop\\rufat_fpga\\MNIST_Accelerator-R5-handoff\\MNIST_Accelerator-R5\\sources_1\\new\\rom_sp.vhd', 'C:\\Users\\ridva\\Desktop\\rufat_fpga\\MNIST_Accelerator-R5-handoff\\MNIST_Accelerator-R5\\sources_1\\new\\ram.vhd', 'C:\\Users\\ridva\\Desktop\\rufat_fpga\\MNIST_Accelerator-R5-handoff\\MNIST_Accelerator-R5\\sources_1\\new\\db_fsm.vhd', 'C:\\Users\\ridva\\Desktop\\rufat_fpga\\MNIST_Accelerator-R5-handoff\\MNIST_Accelerator-R5\\sources_1\\new\\rising_edge_detector.vhd', 'C:\\Users\\ridva\\Desktop\\rufat_fpga\\MNIST_Accelerator-R5-handoff\\MNIST_Accelerator-R5\\sources_1\\new\\processing_elements.vhd', 'C:\\Users\\ridva\\Desktop\\rufat_fpga\\MNIST_Accelerator-R5-handoff\\MNIST_Accelerator-R5\\sources_1\\new\\relu.vhd', 'C:\\Users\\ridva\\Desktop\\rufat_fpga\\MNIST_Accelerator-R5-handoff\\MNIST_Accelerator-R5\\sources_1\\new\\arg_max.vhd', 'C:\\Users\\ridva\\Desktop\\rufat_fpga\\MNIST_Accelerator-R5-handoff\\MNIST_Accelerator-R5\\sources_1\\new\\inference_handler.vhd', 'C:\\Users\\ridva\\Desktop\\rufat_fpga\\MNIST_Accelerator-R5-handoff\\MNIST_Accelerator-R5\\sources_1\\new\\top.vhd', 'C:\\Users\\ridva\\Desktop\\rufat_fpga\\MNIST_Accelerator-R5-handoff\\MNIST_Accelerator-R5\\sim_1\\new\\top_tb.vhd']
+ECHO is off.
+ECHO is off.
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sim_1/new/r5_probe_pkg.vhd" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/rom.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'rom'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'rom_sp'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/ram.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'ram'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/db_fsm.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'db_fsm'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/rising_edge_detector.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'rising_edge_detector'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/processing_elements.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'processing_elements'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/relu.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'relu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/arg_max.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'arg_max'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/inference_handler.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'inference_handler'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/top.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'top'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'top_tb'
+COMMAND ['C:/Users/ridva/Desktop/rufat_fpga/Vivado/2023.2/bin\\xelab.BAT', 'top_tb', '-s', 'r5_snapshot', '-f', 'C:\\Users\\ridva\\Desktop\\rufat_fpga\\MNIST_Accelerator-R5-handoff\\MNIST_Accelerator-R5\\sources_1\\.r5_xsim\\xelab.f']
+ECHO is off.
+ECHO is off.
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Users/ridva/Desktop/rufat_fpga/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe top_tb -s r5_snapshot -f C:\Users\ridva\Desktop\rufat_fpga\MNIST_Accelerator-R5-handoff\MNIST_Accelerator-R5\sources_1\.r5_xsim\xelab.f 
+Multi-threading is on. Using 12 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package std.env
+Compiling package work.r5_probe_pkg
+Compiling package ieee.std_logic_textio
+Compiling architecture arch of entity work.db_fsm [\db_fsm(counter_bits=4)\]
+Compiling architecture arch of entity work.rising_edge_detector [rising_edge_detector_default]
+Compiling architecture behavioral of entity work.processing_elements [processing_elements_default]
+Compiling architecture arch of entity work.relu [relu_default]
+Compiling architecture arch of entity work.ram [ram_default]
+Compiling architecture arch of entity work.arg_max [arg_max_default]
+Compiling architecture depth_banked of entity work.rom [\rom(1,29)\]
+Compiling architecture arch of entity work.rom_sp [\rom_sp(1,1)(1,29)\]
+Compiling architecture arch of entity work.rom [\rom(addr_width=10,depth=640,mem...]
+Compiling architecture arch of entity work.rom_sp [\rom_sp(addr_width=4,depth=10,me...]
+Compiling architecture width_banked of entity work.rom_sp [\rom_sp(addr_width=8,data_width=...]
+Compiling architecture arch of entity work.rom_sp [\rom_sp(addr_width=8,data_width=...]
+Compiling architecture arch of entity work.inference_handler [inference_handler_default]
+Compiling architecture structural of entity work.top [\top(debounce_bits=4)\]
+Compiling architecture tb_arch of entity work.top_tb
+Built simulation snapshot r5_snapshot
+COMMAND ['C:/Users/ridva/Desktop/rufat_fpga/Vivado/2023.2/bin\\xsim.BAT', 'r5_snapshot', '-tclbatch', 'C:\\Users\\ridva\\Desktop\\rufat_fpga\\MNIST_Accelerator-R5-handoff\\MNIST_Accelerator-R5\\sources_1\\.r5_xsim\\run.tcl']
+ECHO is off.
+ECHO is off.
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/r5_snapshot/xsim_script.tcl
+# xsim {r5_snapshot} -autoloadwcfg -tclbatch {C:\Users\ridva\Desktop\rufat_fpga\MNIST_Accelerator-R5-handoff\MNIST_Accelerator-R5\sources_1\.r5_xsim\run.tcl}
+Time resolution is 1 ps
+source {C:UsersidvaDesktopufat_fpgaMNIST_Accelerator-R5-handoffMNIST_Accelerator-R5sources_1.r5_xsimun.tcl}
+couldn't read file "C:UsersidvaDesktopufat_fpgaMNIST_Accelerator-R5-handoffMNIST_Accelerator-R5sources_1.r5_xsimun.tcl": no such file or directory
+xsim% 

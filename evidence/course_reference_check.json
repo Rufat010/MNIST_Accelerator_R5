@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "images": 256,
+  "hidden_values": 16384,
+  "logits": 2560,
+  "predictions": 256,
+  "course_url": "https://github.com/KasraAhmadi/MNIST_FPGA",
+  "commit": "0eb5da452d2c817e2b528d090f1e092506635faf",
+  "script_sha256": "61b6a719fcd10a384c49ba3b6b8f25c2d78697386b73be8a615f1de05d67a46d",
+  "method": "Imported unmodified course golden() and read_mem(); used the 256 existing team images; compared every output; all four weight files byte-identical",
+  "scope": "This checks the official inference function, not a fresh MNIST dataset export"
+}

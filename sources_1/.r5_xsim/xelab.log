@@ -1,0 +1,33 @@
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Users/ridva/Desktop/rufat_fpga/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe top_tb -s r5_snapshot -f C:\Users\ridva\Desktop\rufat_fpga\MNIST_Accelerator-R5-handoff\MNIST_Accelerator-R5\sources_1\.r5_xsim\xelab.f 
+Multi-threading is on. Using 12 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package std.env
+Compiling package work.r5_probe_pkg
+Compiling package ieee.std_logic_textio
+Compiling architecture arch of entity work.db_fsm [\db_fsm(counter_bits=4)\]
+Compiling architecture arch of entity work.rising_edge_detector [rising_edge_detector_default]
+Compiling architecture behavioral of entity work.processing_elements [processing_elements_default]
+Compiling architecture arch of entity work.relu [relu_default]
+Compiling architecture arch of entity work.ram [ram_default]
+Compiling architecture arch of entity work.arg_max [arg_max_default]
+Compiling architecture depth_banked of entity work.rom [\rom(1,29)\]
+Compiling architecture arch of entity work.rom_sp [\rom_sp(1,1)(1,29)\]
+Compiling architecture arch of entity work.rom [\rom(addr_width=10,depth=640,mem...]
+Compiling architecture arch of entity work.rom_sp [\rom_sp(addr_width=4,depth=10,me...]
+Compiling architecture width_banked of entity work.rom_sp [\rom_sp(addr_width=8,data_width=...]
+Compiling architecture arch of entity work.rom_sp [\rom_sp(addr_width=8,data_width=...]
+Compiling architecture arch of entity work.inference_handler [inference_handler_default]
+Compiling architecture structural of entity work.top [\top(debounce_bits=4)\]
+Compiling architecture tb_arch of entity work.top_tb
+Built simulation snapshot r5_snapshot

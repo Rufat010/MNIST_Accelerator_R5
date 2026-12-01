@@ -1,0 +1,23 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sim_1/new/r5_probe_pkg.vhd" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/rom.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'rom'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'rom_sp'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/ram.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'ram'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/db_fsm.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'db_fsm'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/rising_edge_detector.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'rising_edge_detector'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/processing_elements.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'processing_elements'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/relu.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'relu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/arg_max.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'arg_max'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/inference_handler.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'inference_handler'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/top.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'top'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'top_tb'

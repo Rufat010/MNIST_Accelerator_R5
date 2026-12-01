@@ -1,0 +1,4 @@
+Running: xsim.dir/r5_snapshot/xsimk.exe -simmode gui -wdb r5_snapshot.wdb -simrunnum 0 -socket 61203
+Design successfully loaded
+Design Loading Memory Usage: 11400 KB (Peak: 11400 KB)
+Design Loading CPU Usage: 15 ms

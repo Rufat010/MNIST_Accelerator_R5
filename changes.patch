@@ -1,0 +1,831 @@
+--- a/sim_1/new/top_tb.vhd
++++ b/sim_1/new/top_tb.vhd
+@@ -1,138 +1,182 @@
+-----------------------------------------------------------------------------------
+--- Company: 
+--- Engineer: 
+--- 
+--- Create Date: 10/12/2026 05:09:21 PM
+--- Design Name: 
+--- Module Name: top_tb - tb_arch
+--- Project Name: 
+--- Target Devices: 
+--- Tool Versions: 
+--- Description: 
+--- 
+--- Dependencies: 
+--- 
+--- Revision:
+--- Revision 0.01 - File Created
+--- Additional Comments:
+--- 
+-----------------------------------------------------------------------------------
++library ieee;
++use ieee.std_logic_1164.all;
++use ieee.numeric_std.all;
++use std.textio.all;
++use std.env.all;
++use work.r5_probe_pkg.all;
+ 
+-
+-library IEEE;
+-use IEEE.STD_LOGIC_1164.ALL;
+-use IEEE.NUMERIC_STD.ALL;
+-
+--- Uncomment the following library declaration if using
+--- arithmetic functions with Signed or Unsigned values
+---use IEEE.NUMERIC_STD.ALL;
+-
+--- Uncomment the following library declaration if instantiating
+--- any Xilinx leaf cells in this code.
+---library UNISIM;
+---use UNISIM.VComponents.all;
+-
++-- R5 extension of the team's existing top_tb. Drives the real top-level button,
++-- debouncer, memories, processing elements, ReLU, argmax and result handler.
+ entity top_tb is
++    generic (
++        NUM_IMAGES : positive := 256;
++        DEBOUNCE_BITS : positive := 4;
++        GOLDEN_DIR : string := "../../sim_1/golden";
++        CORE_TIMEOUT : positive := 30000
++    );
+ end top_tb;
+ 
+ architecture tb_arch of top_tb is
+-    constant NUM_IMAGES : integer := 256;
+-    constant CLK_PERIOD : time := 10ns;
+-    constant DEBOUNCE_CLOCK_ITERATIONS : integer := 4000000;
+-    signal clock, reset, start, valid, match : std_logic;
++    constant CLK_PERIOD : time := 10 ns;
++    constant BUTTON_CYCLES : positive := 4 * (2**DEBOUNCE_BITS) + 8;
++    type integer_array is array (natural range <>) of integer;
++    impure function load_values(name : string; n : positive) return integer_array is
++        file f : text open read_mode is name;
++        variable l : line;
++        variable a : integer_array(0 to n-1);
++        variable good : boolean;
++    begin
++        for i in a'range loop
++            assert not endfile(f) report "Missing golden value in " & name severity failure;
++            readline(f,l);
++            read(l,a(i),good);
++            assert good report "Invalid golden integer in " & name severity failure;
++        end loop;
++        assert endfile(f) report "Extra golden values in " & name severity failure;
++        return a;
++    end;
++    constant GOLD_H : integer_array := load_values(GOLDEN_DIR & "/hidden.txt",256*64);
++    constant GOLD_Z : integer_array := load_values(GOLDEN_DIR & "/logits.txt",256*10);
++    constant GOLD_P : integer_array := load_values(GOLDEN_DIR & "/predictions.txt",256);
++    constant LABELS : integer_array := load_values("../imports/sim_data/labels.mem",256);
++    signal clock : std_logic := '0';
++    signal reset, start : std_logic := '0';
++    signal valid, match : std_logic;
+     signal number : std_logic_vector(3 downto 0);
+-    signal img_addr : std_logic_vector(7 downto 0);
++    signal img_addr : std_logic_vector(7 downto 0) := (others=>'0');
++    signal hidden_count : natural := 0;
++    signal logit_count : natural := 0;
++    signal start_count : natural := 0;
++    signal core_start_time : time := 0 ns;
+ begin
++    assert NUM_IMAGES >= 16 and NUM_IMAGES <= 256
++        report "R5 requires 16..256 images" severity failure;
++    assert DEBOUNCE_BITS <= 20 report "Use debounce bits <= 20" severity failure;
++    clock <= not clock after CLK_PERIOD/2;
++    u0 : entity work.top(structural)
++        generic map (DEBOUNCE_BITS => DEBOUNCE_BITS)
++        port map (clock=>clock,reset=>reset,start=>start,img_addr=>img_addr,
++                  number=>number,valid=>valid,match=>match);
+ 
+-    u0 : entity work.top(structural)
+-        port map (
+-            clock => clock,
+-            reset => reset,
+-            start => start,
+-            number => number,
+-            img_addr => img_addr,
+-            valid => valid,
+-            match => match
+-        );
+-    
+-    process
++    -- Sample BEFORE the rising-edge updates: these are the actual hidden-RAM
++    -- write inputs and the logit consumed by arg_max at this clock edge.
++    monitor : process(clock)
++        variable image_index, index, got, expected : integer;
++        variable active : boolean := false;
+     begin
+-        clock <= '0';
+-        wait for CLK_PERIOD / 2;
+-        clock <= '1';
+-        wait for CLK_PERIOD / 2;
++        if rising_edge(clock) then
++            if reset='1' then
++                hidden_count <= 0;
++                logit_count <= 0;
++                start_count <= 0;
++                active := false;
++            elsif core_start='1' then
++                assert not active or (hidden_count=64 and logit_count=10)
++                    report "Restart before previous inference completed" severity failure;
++                assert not is_x(image_bits) report "Unknown bit in image ROM output" severity failure;
++                hidden_count <= 0;
++                logit_count <= 0;
++                start_count <= start_count + 1;
++                core_start_time <= now;
++                active := true;
++            elsif active then
++                image_index := to_integer(unsigned(img_addr));
++                if hidden_valid='1' then
++                    assert not is_x(hidden_index & hidden_value)
++                        report "Unknown hidden value/address" severity failure;
++                    index := to_integer(unsigned(hidden_index));
++                    assert hidden_count < 64 and index=hidden_count
++                        report "Missing, duplicate or out-of-order hidden write" severity failure;
++                    got := to_integer(unsigned(hidden_value));
++                    expected := GOLD_H(image_index*64+index);
++                    assert got=expected report "R5 hidden mismatch image=" & integer'image(image_index)
++                        & " index=" & integer'image(index) & " got=" & integer'image(got)
++                        & " expected=" & integer'image(expected) severity failure;
++                    if image_index=0 then
++                        report "R5 hidden[" & integer'image(index) & "] got=" & integer'image(got)
++                            & " expected=" & integer'image(expected) & " PASS";
++                    end if;
++                    hidden_count <= hidden_count + 1;
++                end if;
++                if logit_valid='1' then
++                    assert hidden_count=64 report "Logits before 64 hidden writes" severity failure;
++                    assert not is_x(logit_index) report "Unknown logit address" severity failure;
++                    index := to_integer(unsigned(logit_index));
++                    assert logit_count < 10 and index=logit_count
++                        report "Missing, duplicate or out-of-order logit" severity failure;
++                    expected := GOLD_Z(image_index*10+index);
++                    assert logit_value=expected report "R5 logit mismatch image=" & integer'image(image_index)
++                        & " index=" & integer'image(index) & " got=" & integer'image(logit_value)
++                        & " expected=" & integer'image(expected) severity failure;
++                    if image_index=0 then
++                        report "R5 logit[" & integer'image(index) & "] got=" & integer'image(logit_value)
++                            & " expected=" & integer'image(expected) & " PASS";
++                    end if;
++                    logit_count <= logit_count + 1;
++                end if;
++            end if;
++        end if;
+     end process;
+-    
+-    process
+-        variable predicted_digit : natural;
++
++    stimulus : process
++        variable predicted_digit, correct_labels, elapsed, latency : natural := 0;
++        variable expected_match : std_logic;
++        procedure tick is
++        begin
++            wait until rising_edge(clock);
++            wait for 1 ns; -- registered top-level results have settled
++        end;
+     begin
+-
+         reset <= '1';
+-        start <= '0';
+-        img_addr <= (others => '0');
+-
+-        for i in 1 to 5 loop
+-            wait until rising_edge(clock);
++        for i in 1 to 5 loop tick; end loop;
++        reset <= '0';
++        tick;
++        for image_index in 0 to NUM_IMAGES-1 loop
++            img_addr <= std_logic_vector(to_unsigned(image_index,8));
++            for i in 1 to 3 loop tick; end loop;
++            assert valid='0' report "Stale valid result before start" severity failure;
++            start <= '1';
++            elapsed := 0;
++            -- Wait for a fresh accepted start; bounded even if the button breaks.
++            while start_count /= image_index+1 loop
++                tick;
++                elapsed := elapsed+1;
++                assert elapsed <= BUTTON_CYCLES report "Start/debounce timeout" severity failure;
++            end loop;
++            start <= '0';
++            elapsed := 0;
++            while valid/='1' loop
++                tick;
++                elapsed := elapsed+1;
++                assert elapsed <= CORE_TIMEOUT report "Inference timeout" severity failure;
++            end loop;
++            latency := (now - 1 ns - core_start_time)/CLK_PERIOD;
++            assert hidden_count=64 and logit_count=10
++                report "Incomplete intermediate-value coverage" severity failure;
++            assert not is_x(number) report "Unknown prediction" severity failure;
++            predicted_digit := to_integer(unsigned(number));
++            assert predicted_digit=GOLD_P(image_index)
++                report "R5 prediction mismatch image=" & integer'image(image_index)
++                & " got=" & integer'image(predicted_digit)
++                & " expected=" & integer'image(GOLD_P(image_index)) severity failure;
++            expected_match := '0';
++            if predicted_digit=LABELS(image_index) then
++                correct_labels := correct_labels+1;
++                expected_match := '1';
++            end if;
++            assert match=expected_match report "Incorrect label-match LED" severity failure;
++            report "R5 image=" & integer'image(image_index) & " prediction=" & integer'image(predicted_digit)
++                & " golden=" & integer'image(GOLD_P(image_index))
++                & " hidden=64/64 logits=10/10 PASS latency_cycles=" & integer'image(latency);
++            -- Release for the full real/shortened debounce duration before restart.
++            for i in 1 to BUTTON_CYCLES loop tick; end loop;
+         end loop;
+-
+-        reset <= '0';
+-
+-        wait until rising_edge(clock);
+-
+-        for image_index in 0 to NUM_IMAGES - 1 loop
+-
+-            report "Starting inference for image "
+-                & integer'image(image_index);
+-
+-            img_addr <= std_logic_vector(
+-                to_unsigned(image_index, img_addr'length)
+-            );
+-
+-            for i in 1 to 2 loop
+-                wait until rising_edge(clock);
+-            end loop;
+-
+-            start <= '1';
+-
+-            -- Hold the button long enough for the debouncer.
+-            for i in 1 to DEBOUNCE_CLOCK_ITERATIONS loop
+-                wait until rising_edge(clock);
+-            end loop;
+-            
+-            start <= '0';
+-
+-            -- Allow the release to be debounced before the next press.
+-            for i in 1 to DEBOUNCE_CLOCK_ITERATIONS loop
+-                wait until rising_edge(clock);
+-            end loop;
+-
+-            while valid /= '1' loop
+-
+-                wait until rising_edge(clock);
+-                wait for 1 ns;
+-            end loop;
+-
+-            predicted_digit := to_integer(unsigned(number));
+-
+-            assert predicted_digit <= 9
+-                report "Invalid predicted digit."
+-                severity failure;
+-
+-            report "Image "
+-                & integer'image(image_index)
+-                & " predicted digit = "
+-                & integer'image(predicted_digit)
+-                & ", match = "
+-                & std_logic'image(match);
+-
+-            for i in 1 to 10 loop
+-                wait until rising_edge(clock);
+-            end loop;
+-
+-        end loop;
+-        
+-        assert false
+-            report "Simulation Completed"
+-                severity failure;
++        report "R5 PASS images=" & integer'image(NUM_IMAGES)
++            & " hidden_checks=" & integer'image(NUM_IMAGES*64)
++            & " logit_checks=" & integer'image(NUM_IMAGES*10)
++            & " prediction_checks=" & integer'image(NUM_IMAGES)
++            & " label_matches=" & integer'image(correct_labels);
++        finish;
++        wait;
+     end process;
+ end tb_arch;
+--- a/sources_1/new/db_fsm.vhd
++++ b/sources_1/new/db_fsm.vhd
+@@ -33,6 +33,7 @@
+ --use UNISIM.VComponents.all;
+ 
+ entity db_fsm is
++    generic (COUNTER_BITS : positive := 20); -- Board default preserved.
+     port (
+         clock : in std_logic;
+         reset : in std_logic;
+@@ -42,7 +43,7 @@
+ end db_fsm;
+ 
+ architecture arch of db_fsm is
+-    constant N : integer := 20;
++    constant N : integer := COUNTER_BITS;
+     type db_state_type is (ZERO, WAIT1_1, WAIT1_2, WAIT1_3, ONE, WAIT0_1, WAIT0_2, WAIT0_3);
+     signal q, q_next : unsigned(N-1 downto 0);
+     signal m_tick : std_logic;
+--- a/sources_1/new/rom.vhd
++++ b/sources_1/new/rom.vhd
+@@ -150,11 +150,14 @@
+     process (clock)
+         variable addr1, addr2 : integer;
+     begin
+-        addr1 := to_integer(unsigned(r1_addr));
+-        addr2 := to_integer(unsigned(r2_addr));
+-        
+-        r1_bank_sel <= addr1 / BRAM_DEPTH;
+-        r2_bank_sel <= addr2 / BRAM_DEPTH;
++        -- Select the bank on the same edge that registers its read data.
++        -- Updating on the falling edge selected the next address too early.
++        if rising_edge(clock) then
++            addr1 := to_integer(unsigned(r1_addr));
++            addr2 := to_integer(unsigned(r2_addr));
++            r1_bank_sel <= addr1 / BRAM_DEPTH;
++            r2_bank_sel <= addr2 / BRAM_DEPTH;
++        end if;
+     end process;
+     
+     
+--- a/sources_1/new/rom_sp.vhd
++++ b/sources_1/new/rom_sp.vhd
+@@ -68,7 +68,7 @@
+                 hread(file_line, rom_data(i));
+             elsif (READ_TYPE = "D") then
+                 read(file_line, decimal_value);
+-                rom_data(i) := std_logic_vector(to_signed(decimal_value, DATA_WIDTH));
++                rom_data(i) := std_logic_vector(to_unsigned(decimal_value, DATA_WIDTH));
+             elsif (READ_TYPE = "B") then
+                 read(file_line, rom_data(i));
+             end if;
+@@ -161,6 +161,11 @@
+             rout(BASE_BIT+PORT_WIDTH-1 downto BASE_BIT) <= banks_a(B);
+         end generate;
+         
++        -- Final bank may have fewer than 32 bits (784 mod 64 = 16).
++        a_partial : if BASE_BIT < DATA_WIDTH and BASE_BIT + PORT_WIDTH > DATA_WIDTH generate
++            rout(DATA_WIDTH-1 downto BASE_BIT) <= banks_a(B)(DATA_WIDTH-BASE_BIT-1 downto 0);
++        end generate;
++
+         b_full : if BASE_BIT + (PORT_WIDTH * 2) <= DATA_WIDTH generate
+             rout(BASE_BIT+(PORT_WIDTH*2)-1 downto BASE_BIT+PORT_WIDTH) <= banks_b(B);
+         end generate;
+--- a/sources_1/new/top.vhd
++++ b/sources_1/new/top.vhd
+@@ -33,6 +33,7 @@
+ --use UNISIM.VComponents.all;
+ 
+ entity top is
++    generic (DEBOUNCE_BITS : positive := 20); -- Testbench may shorten debounce.
+     port (
+         clock : in std_logic;
+         reset : in std_logic;
+@@ -54,6 +55,7 @@
+     signal b1, b2 : std_logic_vector(31 downto 0);
+     signal img : std_logic_vector(783 downto 0);
+     signal neuron_activation : integer range -2147483648 to 2147483647;
++    signal relu_input : integer range -6909 to 6852;
+     signal relu_neuron_activation : std_logic_vector(15 downto 0);
+     signal hidden_ram_a1, hidden_ram_a2 : std_logic_vector(5 downto 0);
+     signal hidden_feature1, hidden_feature2 : std_logic_vector(15 downto 0);
+@@ -63,6 +65,7 @@
+ begin
+ 
+     start_debouncer : entity work.db_fsm(arch)
++        generic map (COUNTER_BITS => DEBOUNCE_BITS)
+         port map (
+             clock => clock,
+             reset => reset,
+@@ -106,9 +109,12 @@
+             res_valid => res_valid
+         );
+         
++    -- ReLU is used only for hidden writes. Layer-2 logits share the accumulator
++    -- but may exceed the ReLU input subtype and 16-bit output width.
++    relu_input <= neuron_activation when valid_L1='1' else 0;
+     relu0 : entity work.relu(arch)
+         port map (
+-            neuron_activation => neuron_activation,
++            neuron_activation => relu_input,
+             relu_neuron_activation => relu_neuron_activation
+         );
+         
+@@ -239,4 +245,15 @@
+         valid <= valid_i;
+         number <= number_i;
+ 
++    -- synthesis translate_off
++    -- Read-only simulation observations. No new board ports or datapath logic.
++    work.r5_probe_pkg.core_start <= start_pulse;
++    work.r5_probe_pkg.hidden_valid <= valid_L1;
++    work.r5_probe_pkg.logit_valid <= valid_L2;
++    work.r5_probe_pkg.hidden_index <= hidden_ram_a1;
++    work.r5_probe_pkg.logit_index <= b2_addr;
++    work.r5_probe_pkg.hidden_value <= relu_neuron_activation;
++    work.r5_probe_pkg.logit_value <= neuron_activation;
++    work.r5_probe_pkg.image_bits <= img;
++    -- synthesis translate_on
+ end structural;
+--- /dev/null
++++ b/scripts/build_report.py
+@@ -0,0 +1,113 @@
++#!/usr/bin/env python3
++"""Build the editable six-page draft from report_content.json (requires reportlab)."""
++import json
++from pathlib import Path
++from xml.sax.saxutils import escape
++from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, Preformatted, Flowable
++from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
++from reportlab.lib.colors import HexColor, black, white
++from reportlab.lib.enums import TA_CENTER
++
++ROOT=Path(__file__).resolve().parents[1]
++DATA=json.loads((ROOT/'report_content.json').read_text())
++styles=getSampleStyleSheet()
++styles.add(ParagraphStyle(name='BodyR5',fontName='Helvetica',fontSize=10,leading=13.5,spaceAfter=8,textColor=black))
++styles.add(ParagraphStyle(name='TitleR5',fontName='Helvetica-Bold',fontSize=19,leading=23,spaceAfter=14,textColor=black))
++styles.add(ParagraphStyle(name='HeadR5',fontName='Helvetica-Bold',fontSize=11,leading=15,spaceBefore=6,spaceAfter=6,textColor=black))
++styles.add(ParagraphStyle(name='CellR5',fontName='Helvetica',fontSize=9,leading=11.5,textColor=black))
++styles.add(ParagraphStyle(name='CodeR5',fontName='Courier',fontSize=8.7,leading=12,spaceAfter=8,backColor=HexColor('#F2F4F5'),borderPadding=7))
++
++class Diagram(Flowable):
++    def __init__(self,kind):
++        Flowable.__init__(self)
++        self.kind=kind; self.width=500
++        self.height={'block':205,'fsm':200,'photos':290}[kind]
++    def draw(self):
++        c=self.canv
++        def box(x,y,w,h,text,fill='#F2F5F7',size=9):
++            c.setFillColor(HexColor(fill));c.setStrokeColor(HexColor('#8D9AA5'))
++            c.roundRect(x,y,w,h,4,fill=1,stroke=1)
++            c.setFillColor(black);c.setFont('Helvetica',size)
++            lines=text.split('\n')
++            for i,line in enumerate(lines):c.drawCentredString(x+w/2,y+h/2+(len(lines)-1)*5-i*10-3,line)
++        def arrow(points,label=None,at=None):
++            c.setStrokeColor(HexColor('#44525D'));c.setLineWidth(.8)
++            p=c.beginPath();p.moveTo(*points[0])
++            for x,y in points[1:]:p.lineTo(x,y)
++            c.drawPath(p)
++            import math
++            x,y=points[-1]; a,b=points[-2];angle=math.atan2(y-b,x-a)
++            q=c.beginPath();q.moveTo(x,y)
++            q.lineTo(x-5*math.cos(angle-.5),y-5*math.sin(angle-.5))
++            q.lineTo(x-5*math.cos(angle+.5),y-5*math.sin(angle+.5));q.close()
++            c.setFillColor(HexColor('#44525D'));c.drawPath(q,fill=1)
++            if label:
++                c.setFillColor(black);c.setFont('Helvetica',8);c.drawString(*at,label)
++        if self.kind=='block':
++            box(0,155,110,40,'SW0-SW7\nImage ROM 256 x 784')
++            box(140,155,135,40,'W1 / W2 and biases\nSynchronous ROMs')
++            box(320,155,170,40,'BTNC -> debounce -> pulse\nReset BTND / clock 100 MHz')
++            box(150,80,180,50,'processing_elements\nOne neuron, two terms/cycle\nShared accumulator and FSM')
++            arrow([(55,155),(55,107),(150,107)])
++            arrow([(210,155),(210,130)])
++            arrow([(405,155),(405,140),(300,140),(300,130)])
++            box(0,0,115,47,'ReLU\nHidden RAM 64 x 16')
++            box(185,0,105,47,'Running argmax\n10 signed logits')
++            box(355,0,135,47,'Result handler + label\nDigit / valid / match LEDs')
++            arrow([(150,88),(55,88),(55,47)],'L1 write',(61,65))
++            arrow([(115,24),(135,24),(135,99),(150,99)])
++            arrow([(237,80),(237,47)],'L2 valid',(244,59))
++            arrow([(290,24),(355,24)])
++            arrow([(330,100),(423,100),(423,47)],'done',(431,72))
++        elif self.kind=='fsm':
++            box(0,150,60,35,'IDLE');box(95,150,92,35,'L1_LOAD');box(225,150,65,35,'L1');box(340,150,105,35,'L1_WRITE')
++            arrow([(60,168),(95,168)],'start',(62,179));arrow([(187,168),(225,168)]);arrow([(290,168),(340,168)],'i = 782',(296,179))
++            arrow([(250,150),(250,135),(278,135),(278,150)],'i += 2',(267,124))
++            arrow([(393,185),(393,198),(141,198),(141,185)])
++            c.setFont('Helvetica',8);c.setFillColor(black);c.drawString(192,189,'j < 63: next hidden neuron')
++            box(340,65,105,35,'L2_LOAD');box(225,65,65,35,'L2');box(95,65,92,35,'L2_WRITE');box(0,65,60,35,'DONE')
++            arrow([(393,150),(393,100)],'j = 63',(400,124))
++            arrow([(340,83),(290,83)]);arrow([(225,83),(187,83)],'i = 62',(188,94));arrow([(95,83),(60,83)],'k = 9',(63,94))
++            arrow([(250,65),(250,50),(278,50),(278,65)],'i += 2',(267,39))
++            arrow([(141,65),(141,13),(393,13),(393,65)],'k < 9: next output neuron',(162,23))
++            arrow([(30,100),(30,150)])
++        else:
++            for y,n in [(195,0),(100,1),(5,2)]:
++                c.setFillColor(HexColor('#F7F8F9'));c.setStrokeColor(HexColor('#A4ADB4'))
++                c.rect(0,y,500,80,fill=1,stroke=1)
++                c.setFont('Helvetica-Bold',10);c.setFillColor(black)
++                c.drawString(14,y+52,f'Photo {n+1}   Stored image {n}')
++                c.setFont('Helvetica',9)
++                c.drawString(14,y+31,'PENDING - insert a real photograph of the programmed ZedBoard')
++                c.drawString(14,y+15,'Observed digit, valid LED and match LED: PENDING')
++
++def footer(c,doc):
++    c.setFont('Helvetica',8);c.setFillColor(HexColor('#5A636A'))
++    c.drawString(56,30,'MNIST classifier | CDA 4253 | Fall 2026')
++    c.drawRightString(556,30,str(doc.page))
++
++story=[];md=[]
++for pi,page in enumerate(DATA['pages']):
++    if pi:story.append(PageBreak())
++    story.append(Paragraph(escape(page['title']),styles['TitleR5']))
++    md.append('# '+page['title']+'\n')
++    for b in page['blocks']:
++        t=b['type']
++        if t in ('p','h'):
++            story.append(Paragraph(escape(b['text']).replace('\n','<br/>'),styles['BodyR5' if t=='p' else 'HeadR5']))
++            md.append(('## ' if t=='h' else '')+b['text']+'\n')
++        elif t=='code':
++            story.append(Preformatted(b['text'],styles['CodeR5']))
++            md.append('```text\n'+b['text']+'\n```\n')
++        elif t=='diagram':
++            story.extend([Diagram(b['kind']),Spacer(1,8)])
++            md.append('[Diagram: '+b['kind']+'; generated by scripts/build_report.py]\n')
++        elif t=='table':
++            rows=[[Paragraph(escape(str(x)),styles['CellR5']) for x in row] for row in [b['headers']]+b['rows']]
++            tab=Table(rows,colWidths=b['widths'],repeatRows=1,hAlign='LEFT')
++            tab.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),HexColor('#E7EDF1')),('GRID',(0,0),(-1,-1),.5,HexColor('#D9D9D9')),('VALIGN',(0,0),(-1,-1),'MIDDLE'),('LEFTPADDING',(0,0),(-1,-1),7),('RIGHTPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),4),('BOTTOMPADDING',(0,0),(-1,-1),4)]))
++            story.extend([tab,Spacer(1,10)])
++            md.append('| '+' | '.join(b['headers'])+' |\n| '+' | '.join(['---']*len(b['headers']))+' |\n'+'\n'.join('| '+' | '.join(row)+' |' for row in b['rows'])+'\n')
++SimpleDocTemplate(str(ROOT/'report.pdf'),pagesize=(612,792),leftMargin=56,rightMargin=56,topMargin=43,bottomMargin=48,title='MNIST Classifier on the ZedBoard',author='Rufat Gasimzade and partner name pending').build(story,onFirstPage=footer,onLaterPages=footer)
++(ROOT/'report_draft.md').write_text('\n'.join(md))
++print('Built',ROOT/'report.pdf')
+--- /dev/null
++++ b/scripts/create_vivado_project.tcl
+@@ -0,0 +1,37 @@
++# Run: vivado -mode batch -source scripts/create_vivado_project.tcl
++# Optional first Tcl argument: part override. Never overwrites an existing project.
++set root [file normalize [file join [file dirname [info script]] ..]]
++set part xc7z020clg484-1
++if {$argc > 0} { set part [lindex $argv 0] }
++set project_dir [file join $root vivado_r5]
++if {[file exists $project_dir]} { error "Project directory already exists: $project_dir" }
++create_project mnist_r5 $project_dir -part $part
++add_files [glob [file join $root sources_1 new *.vhd]]
++add_files [glob [file join $root sources_1 imports fpga_export *.mem]]
++add_files [glob [file join $root sources_1 imports sim_data *.mem]]
++add_files -fileset constrs_1 [file join $root constrs_1 new mnist_accelerator.xdc]
++add_files -fileset sim_1 [file join $root sim_1 new r5_probe_pkg.vhd]
++add_files -fileset sim_1 [file join $root sim_1 new top_tb.vhd]
++set_property file_type {VHDL 2008} [get_files *.vhd]
++set_property top top [get_filesets sources_1]
++set_property top top_tb [get_filesets sim_1]
++set_property generic {NUM_IMAGES=256 DEBOUNCE_BITS=4 CORE_TIMEOUT=30000} [get_filesets sim_1]
++# Preserve top's default DEBOUNCE_BITS=20 for synthesis/board operation.
++set_property xsim.simulate.runtime {all} [get_filesets sim_1]
++update_compile_order -fileset sources_1
++update_compile_order -fileset sim_1
++# The original ROM paths are relative to ../imports. Stage that exact layout
++# for standard project-mode synthesis, implementation, and XSim work folders.
++foreach parent [list [file join $project_dir mnist_r5.runs] \
++                     [file join $project_dir mnist_r5.sim sim_1 behav]] {
++    file mkdir $parent
++    file copy [file join $root sources_1 imports] [file join $parent imports]
++}
++set simdir [file join $project_dir mnist_r5.sim sim_1 sim_1]
++file mkdir [file join $simdir golden]
++foreach f [glob [file join $root sim_1 golden *]] {
++    file copy $f [file join $simdir golden]
++}
++puts "Created $project_dir/mnist_r5.xpr"
++puts "Project flow is provided for Vivado rerun; it has not been executed on this Mac."
++close_project
+--- /dev/null
++++ b/scripts/generate_golden.py
+@@ -0,0 +1,78 @@
++#!/usr/bin/env python3
++"""Independent scalar integer reference; no HDL results are used.
++
++Equations and ordering confirmed against the assignment and course golden():
++W1 and W2 are neuron-major; pixel 0 is the RIGHTMOST image-file bit;
++h=max(0,b1+W1*x), logits=b2+W2*h; argmax selects first maximum.
++No scale, shift, rounding, or saturation is applied.
++"""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++
++def signed_mem(path, width, count):
++    words = path.read_text().split()
++    if len(words) != count:
++        raise ValueError(f'{path}: expected {count} words, got {len(words)}')
++    values = [int(word, 16) for word in words]
++    if any(v < 0 or v >= 1 << width for v in values):
++        raise ValueError(f'{path}: value outside {width} bits')
++    return [v - (1 << width) if v & (1 << (width - 1)) else v for v in values]
++
++def generate(root=ROOT):
++    data = root / 'sources_1/imports'
++    paths = {name: data / 'fpga_export' / f'{name}.mem' for name in ('w1','b1','w2','b2')}
++    paths.update(images=data/'sim_data/images_784.mem', labels=data/'sim_data/labels.mem')
++    w1 = signed_mem(paths['w1'], 8, 64*784)
++    b1 = signed_mem(paths['b1'], 32, 64)
++    w2 = signed_mem(paths['w2'], 8, 10*64)
++    b2 = signed_mem(paths['b2'], 32, 10)
++    images = paths['images'].read_text().split()
++    labels = list(map(int, paths['labels'].read_text().split()))
++    if len(images) != 256 or len(labels) != 256:
++        raise ValueError('Expected 256 images and labels')
++    if any(len(s)!=784 or set(s)-{'0','1'} for s in images):
++        raise ValueError('Each image must contain exactly 784 binary digits')
++    if any(x < 0 or x > 9 for x in labels):
++        raise ValueError('Labels must be digits 0 through 9')
++    records = []
++    for index, image in enumerate(images):
++        x = [int(c) for c in reversed(image)]
++        pre = [b1[j] + sum(w1[j*784+k]*x[k] for k in range(784)) for j in range(64)]
++        h = [max(0, v) for v in pre]
++        z = [b2[j] + sum(w2[j*64+k]*h[k] for k in range(64)) for j in range(10)]
++        if any(v > 65535 for v in h):
++            raise ValueError(f'Image {index}: hidden value exceeds 16-bit storage')
++        if any(not -(1<<31) <= v < (1<<31) for v in pre+z):
++            raise ValueError(f'Image {index}: sum exceeds signed 32-bit storage')
++        prediction = max(range(10), key=lambda j:z[j])
++        records.append(dict(image=index, label=labels[index], prediction=prediction, hidden=h, logits=z))
++    out = root/'sim_1/golden'
++    out.mkdir(parents=True, exist_ok=True)
++    for filename, values in (
++        ('hidden.txt', [v for r in records for v in r['hidden']]),
++        ('logits.txt', [v for r in records for v in r['logits']]),
++        ('predictions.txt', [r['prediction'] for r in records])):
++        (out/filename).write_text(''.join(f'{v}\n' for v in values))
++    summary = dict(model='Independent scalar integer reference following the course equations; see evidence/course_reference_check.json for official-function cross-check',
++        equations=['h[j] = max(0, b1[j] + sum(W1[j,k]*x[k]))',
++                   'z[c] = b2[c] + sum(W2[c,j]*h[j])', 'prediction = first argmax(z)'],
++        image_order='pixel 0 is rightmost character', weight_order='neuron-major',
++        images=256, label_matches=sum(r['prediction']==r['label'] for r in records),
++        hidden_min=min(v for r in records for v in r['hidden']),
++        hidden_max=max(v for r in records for v in r['hidden']),
++        logits_min=min(v for r in records for v in r['logits']),
++        logits_max=max(v for r in records for v in r['logits']),
++        sha256={k:hashlib.sha256(p.read_bytes()).hexdigest() for k,p in paths.items()},
++        first_image=records[0])
++    (out/'reference_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
++    print(f"Generated 256 reference cases; {summary['label_matches']}/256 reference label matches")
++    return records
++
++if __name__ == '__main__':
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--root',type=Path,default=ROOT)
++    generate(parser.parse_args().root.resolve())
+--- /dev/null
++++ b/scripts/run_sim.py
+@@ -0,0 +1,68 @@
++#!/usr/bin/env python3
++"""Reproducible VHDL-2008 simulation. Python 3 + NVC, GHDL or Vivado tools."""
++import argparse
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++from generate_golden import generate, ROOT
++
++SOURCES = ['rom.vhd','rom_sp.vhd','ram.vhd','db_fsm.vhd','rising_edge_detector.vhd',
++           'processing_elements.vhd','relu.vhd','arg_max.vhd','inference_handler.vhd','top.vhd']
++
++def main():
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--simulator',choices=['nvc','ghdl','xsim'],default='nvc')
++    p.add_argument('--images',type=int,default=256)
++    p.add_argument('--debounce-bits',type=int,default=4)
++    p.add_argument('--core-timeout',type=int,default=30000)
++    p.add_argument('--skip-generate',action='store_true',help='Use existing golden values (also for checker tests)')
++    p.add_argument('--log',default=None)
++    a=p.parse_args()
++    if not 16<=a.images<=256 or not 1<=a.debounce_bits<=20 or a.core_timeout<1:
++        p.error('images must be 16..256, debounce bits 1..20, timeout positive')
++    if not a.skip_generate:
++        generate()
++    build=ROOT/'sources_1'/f'.r5_{a.simulator}'
++    build.mkdir(exist_ok=True)
++    log=ROOT/'evidence'/(a.log or f'{a.simulator}_{a.images}_db{a.debounce_bits}.log')
++    log.parent.mkdir(parents=True,exist_ok=True)
++    src=[ROOT/'sim_1/new/r5_probe_pkg.vhd']+[ROOT/'sources_1/new'/s for s in SOURCES]+[ROOT/'sim_1/new/top_tb.vhd']
++    generics=[f'NUM_IMAGES={a.images}',f'DEBOUNCE_BITS={a.debounce_bits}',f'CORE_TIMEOUT={a.core_timeout}']
++    if a.simulator=='nvc':
++        commands=[['nvc','--std=2008','-a',*map(str,src)],
++            ['nvc','--std=2008','-e',*['-g'+g for g in generics],'top_tb'],
++            ['nvc','--std=2008','-r','top_tb','--exit-severity=error']]
++    elif a.simulator=='ghdl':
++        commands=[['ghdl','-a','--std=08',*map(str,src)],['ghdl','-e','--std=08','top_tb'],
++            ['ghdl','-r','--std=08','top_tb',*['-g'+g for g in generics],'--assert-level=error']]
++    else:
++        batch=build/'run.tcl'
++        batch.write_text('run all\nquit\n')
++        commands=[['xvhdl','--2008',*map(str,src)],
++            ['xelab','top_tb','-s','r5_snapshot',*[x for g in generics for x in ('-generic_top',g)]],
++            ['xsim','r5_snapshot','-tclbatch',str(batch)]]
++    with log.open('w') as out:
++        for command in commands:
++            # Windows Vivado launchers are .bat; resolve them without shell quoting.
++            executable=shutil.which(command[0])
++            if not executable:
++                raise SystemExit(f'{command[0]} not on PATH. Open its command prompt or install it.')
++            command[0]=executable
++            out.write('COMMAND '+repr(command)+'\n'); out.flush()
++            result=subprocess.run(command,cwd=build,stdout=out,stderr=subprocess.STDOUT)
++            out.flush()
++            if result.returncode:
++                print(log.read_text()[-5000:])
++                raise SystemExit(result.returncode)
++    text=log.read_text()
++    expected=f'R5 PASS images={a.images} hidden_checks={a.images*64} logit_checks={a.images*10} prediction_checks={a.images}'
++    if expected not in text:
++        print(text[-5000:])
++        raise SystemExit('No R5 completion marker: simulation did not pass')
++    print(text[text.rfind('R5 PASS'):].splitlines()[0])
++    print(f'Log: {log}')
++
++if __name__=='__main__':
++    main()
+--- /dev/null
++++ b/scripts/test_checker.py
+@@ -0,0 +1,34 @@
++#!/usr/bin/env python3
++"""Prove the R5 checker rejects corrupt expectations and an expired deadline.
++Runs each case in an isolated temporary project; never changes real goldens.
++"""
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tempfile
++from generate_golden import ROOT
++
++cases=[('hidden.txt','R5 hidden mismatch'),('logits.txt','R5 logit mismatch'),
++       ('predictions.txt','R5 prediction mismatch'),(None,'Inference timeout')]
++lines=[]
++for filename,reason in cases:
++    with tempfile.TemporaryDirectory(prefix='mnist-r5-negative-') as d:
++        root=Path(d)/'project'
++        shutil.copytree(ROOT,root,ignore=shutil.ignore_patterns('.r5_*','__pycache__','evidence','report*'))
++        if filename:
++            path=root/'sim_1/golden'/filename
++            values=path.read_text().splitlines()
++            values[0]=str(int(values[0])+1)
++            path.write_text('\n'.join(values)+'\n')
++        args=[sys.executable,str(root/'scripts/run_sim.py'),'--images','16','--skip-generate']
++        if filename is None:
++            args += ['--core-timeout','10']
++        result=subprocess.run(args,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
++        if result.returncode==0 or reason not in result.stdout:
++            print(result.stdout)
++            raise SystemExit('Negative test did not fail for the expected reason: '+reason)
++        line='PASS rejected '+(filename or 'short deadline')+': '+reason
++        lines.append(line)
++        print(line)
++(ROOT/'evidence/checker_negative_tests.txt').write_text('\n'.join(lines)+'\n')
+--- /dev/null
++++ b/scripts/verify_course_reference.py
+@@ -0,0 +1,40 @@
++#!/usr/bin/env python3
++"""Cross-check all supplied images against the unmodified course golden() function.
++No training, MNIST download, torch, or torchvision is required for this check.
++Usage: python scripts/verify_course_reference.py /path/to/MNIST_FPGA
++"""
++import hashlib
++import importlib.util
++import json
++from pathlib import Path
++import subprocess
++import sys
++from generate_golden import generate, ROOT
++
++repo=Path(sys.argv[1]).resolve()
++source=repo/'scripts/gen_test_vectors.py'
++spec=importlib.util.spec_from_file_location('course_golden',source)
++module=importlib.util.module_from_spec(spec)
++spec.loader.exec_module(module)
++rows=generate()
++mem=ROOT/'sources_1/imports/fpga_export'
++weights=[]
++for name,width in [('w1',8),('b1',32),('w2',8),('b2',32)]:
++    local=mem/f'{name}.mem'
++    official=repo/'fpga_export'/local.name
++    if local.read_bytes()!=official.read_bytes():
++        raise SystemExit(f'Course weight file differs: {local.name}')
++    weights.append(module.read_mem(str(local),width))
++images=(ROOT/'sources_1/imports/sim_data/images_784.mem').read_text().split()
++for row,bits in zip(rows,images):
++    h,z,pred=module.golden(list(map(int,reversed(bits))),*weights)
++    if (h,z,pred)!=(row['hidden'],row['logits'],row['prediction']):
++        raise SystemExit(f"Official golden mismatch: image {row['image']}")
++revision=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip()
++result=dict(status='PASS',images=256,hidden_values=16384,logits=2560,predictions=256,
++    course_url='https://github.com/KasraAhmadi/MNIST_FPGA',commit=revision,
++    script_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
++    method='Imported unmodified course golden() and read_mem(); used the 256 existing team images; compared every output; all four weight files byte-identical',
++    scope='This checks the official inference function, not a fresh MNIST dataset export')
++(ROOT/'evidence/course_reference_check.json').write_text(json.dumps(result,indent=2)+'\n')
++print(json.dumps(result,indent=2))
+--- /dev/null
++++ b/sim_1/new/r5_probe_pkg.vhd
+@@ -0,0 +1,12 @@
++-- Simulation-only observations of the original top-level datapath.
++-- Analyze before top.vhd in simulation. Synthesis ignores the top-level hooks.
++library ieee;
++use ieee.std_logic_1164.all;
++package r5_probe_pkg is
++    signal core_start, hidden_valid, logit_valid : std_logic;
++    signal hidden_index : std_logic_vector(5 downto 0);
++    signal logit_index : std_logic_vector(3 downto 0);
++    signal hidden_value : std_logic_vector(15 downto 0);
++    signal logit_value : integer;
++    signal image_bits : std_logic_vector(783 downto 0);
++end package;

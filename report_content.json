@@ -1,0 +1,550 @@
+{
+  "pages": [
+    {
+      "title": "MNIST Classifier on the ZedBoard",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "CDA 4253 FPGA System Design | Fall 2026\nRufat Gasimzade and [partner name pending]"
+        },
+        {
+          "type": "p",
+          "text": "Our design implements the supplied 784-64-10 integer neural network in the programmable logic of the ZedBoard. A shared neuron datapath reads two input terms per cycle, stores 64 hidden activations, and selects the largest of 10 output logits. Full-design simulation matches the course golden model for all 256 stored images. Vivado implementation measurements and on-board evidence remain pending."
+        },
+        {
+          "type": "h",
+          "text": "Network and arithmetic"
+        },
+        {
+          "type": "code",
+          "text": "h[j] = max(0, b1[j] + sum_i W1[j,i] * x[i])\nz[k] = b2[k] + sum_j W2[k,j] * h[j]\nprediction = first index k with maximum z[k]"
+        },
+        {
+          "type": "p",
+          "text": "Pixels are binary; weights are signed 8-bit integers and biases are signed 32-bit integers. Layer 1 uses conditional additions. Layer 2 multiplies unsigned 16-bit hidden values by signed weights and accumulates signed 32-bit results. There is no inter-layer scaling or rounding. A strict greater-than comparison in arg_max preserves the lowest-index winner when logits tie. [1,2]"
+        },
+        {
+          "type": "diagram",
+          "kind": "block"
+        },
+        {
+          "type": "p",
+          "text": "Figure 1. Existing top-level datapath and control. The same processing_elements accumulator is reused across both layers. Hidden write-valid and logit-valid select the appropriate consumer; result-valid is latched for the LEDs."
+        },
+        {
+          "type": "p",
+          "text": "The image address uses SW0-SW7; BTNC starts inference and BTND resets the design. LD0-LD3 display the predicted digit in binary, LD7 indicates valid, and LD6 compares the prediction with the stored label. These connections follow the supplied active XDC; physical operation is pending."
+        }
+      ]
+    },
+    {
+      "title": "Control and Memory Organization",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "Processing element FSM"
+        },
+        {
+          "type": "diagram",
+          "kind": "fsm"
+        },
+        {
+          "type": "p",
+          "text": "Figure 2. The processing_elements FSM. Each L1 iteration consumes two pixels and two weights; each L2 iteration consumes two hidden values and two weights. L1_LOAD and L2_LOAD accommodate synchronous weight-ROM reads. A neuron completes after 392 L1 iterations or 32 L2 iterations."
+        },
+        {
+          "type": "p",
+          "text": "At the first accumulation step the selected bias replaces the accumulator. L1_WRITE stores the ReLU output and advances to the next of 64 neurons. L2_WRITE submits each of 10 logits to the running argmax. The final L2_WRITE raises res_valid; DONE returns the controller to IDLE. The result handler detects the rising completion flag and latches the digit."
+        },
+        {
+          "type": "h",
+          "text": "Button and result control"
+        },
+        {
+          "type": "p",
+          "text": "The debounce FSM follows ZERO -> WAIT1_1 -> WAIT1_2 -> WAIT1_3 -> ONE for a stable press, then WAIT0_1 -> WAIT0_2 -> WAIT0_3 -> ZERO for release. A reversal during the wait returns to the corresponding stable state. A rising-edge detector converts the debounced level into one start pulse. The board counter is 20 bits; the R5 testbench uses 4 bits only to shorten simulation."
+        },
+        {
+          "type": "p",
+          "text": "The result handler has IDLE and LATCH states. A rising res_valid causes IDLE -> LATCH and sets valid. A new image address or accepted start causes LATCH -> IDLE and clears the visible result. Image switches must remain stable during inference; the design reads the selected image directly rather than snapshotting it at start."
+        },
+        {
+          "type": "h",
+          "text": "Address layout"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Data",
+            "Layout and interpretation"
+          ],
+          "rows": [
+            [
+              "W1 and W2",
+              "W1 address = 784*j+i; W2 address = 64*k+j. Signed hex words."
+            ],
+            [
+              "Images",
+              "256 words of 784 bits; rightmost file character is pixel 0."
+            ],
+            [
+              "Hidden RAM",
+              "64 unsigned 16-bit words; synchronous write and two asynchronous reads."
+            ],
+            [
+              "Biases and labels",
+              "64 b1 words, 10 b2 words; 256 labels. Biases are signed hex; labels 0-9 also parse as decimal."
+            ]
+          ],
+          "widths": [
+            95,
+            405
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Parallelism and Resource Estimates",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The assignment defines P as the number of neurons computed simultaneously. This design has P = 1, with two input terms processed per cycle inside that single neuron. It is not P = 2. Sharing the accumulator across neurons limits arithmetic replication, while two memory ports halve the main accumulation loops. The resulting sub-millisecond simulated latency is already suitable for a button-driven demonstration. [1]"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Quantity",
+            "Analytical estimate",
+            "Actual measurement"
+          ],
+          "rows": [
+            [
+              "L1 work",
+              "64 x (1 + 392 + 1) = 25,216 cycles",
+              "Included in full latency below"
+            ],
+            [
+              "L2 work",
+              "10 x (1 + 32 + 1) = 340 cycles",
+              "Included in full latency below"
+            ],
+            [
+              "Accepted start to valid",
+              "25,556 work cycles + 1 result cycle",
+              "25,557 cycles in RTL simulation"
+            ],
+            [
+              "L2 multipliers",
+              "2 signed-weight products per cycle; about 2 DSP48s if inferred",
+              "Pending Vivado utilization"
+            ],
+            [
+              "Main bank memories",
+              "13 W1 banks + 13 image banks",
+              "Pending Vivado utilization"
+            ],
+            [
+              "Physical BRAM budget",
+              "Roughly 28 BRAM36 equivalents before optimization; see below",
+              "Pending Vivado utilization"
+            ],
+            [
+              "LUT and FF count",
+              "Adders, counters, muxes, control and hidden RAM; not numerically estimated",
+              "Pending Vivado utilization"
+            ]
+          ],
+          "widths": [
+            105,
+            235,
+            160
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Logical memory requirements"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Storage",
+            "Logical configuration",
+            "Bits"
+          ],
+          "rows": [
+            [
+              "W1",
+              "50,176 x 8; bank depth 4096",
+              "401,408"
+            ],
+            [
+              "b1",
+              "64 x 32",
+              "2,048"
+            ],
+            [
+              "W2",
+              "640 x 8, two reads",
+              "5,120"
+            ],
+            [
+              "b2",
+              "10 x 32",
+              "320"
+            ],
+            [
+              "Images",
+              "256 x 784; 13 banks of 512 x 32",
+              "200,704"
+            ],
+            [
+              "Labels",
+              "256 x 4",
+              "1,024"
+            ],
+            [
+              "Hidden RAM",
+              "64 x 16",
+              "1,024"
+            ],
+            [
+              "Total useful payload",
+              "Excludes padding and control registers",
+              "611,648"
+            ]
+          ],
+          "widths": [
+            100,
+            300,
+            100
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The rough BRAM budget assumes one RAMB36 per W1 bank (4096 x 8), one per image bank with two 32-bit reads, and four RAMB18 blocks for W2, b1, b2 and labels. That is 26 + 4/2 = 28 BRAM36 equivalents. The final partial banks and constant image bits may be optimized; inference and packing can change this estimate. Hidden RAM is expected to use distributed storage because its reads are asynchronous. This is an architecture estimate, not a Vivado result. [3]"
+        },
+        {
+          "type": "p",
+          "text": "The testbench clock is 100 MHz. Its 25,557-cycle result corresponds to 255.57 microseconds after accepted start, excluding debounce and button release. This conversion does not establish that the placed-and-routed circuit meets 100 MHz."
+        }
+      ]
+    },
+    {
+      "title": "Golden Model Verification",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The revised existing top_tb drives the complete top-level design. Read-only simulation probes observe the actual hidden-RAM write inputs and logits presented to arg_max. Every image checks all 64 hidden values, all 10 logits and the final prediction; this exceeds R5's minimum of one intermediate-value comparison and 16 predictions. Address ordering and exact event counts prevent missing or repeated writes from silently passing."
+        },
+        {
+          "type": "p",
+          "text": "The scalar reference reads the unchanged team memory files. Its 16,384 hidden values, 2,560 logits and 256 predictions were separately compared with the unmodified golden() function in the course repository, commit 0eb5da452d2c817e2b528d090f1e092506635faf. All four weight files are byte-identical to that revision. This check uses the existing images, without retraining or regenerating the dataset. [2]"
+        },
+        {
+          "type": "h",
+          "text": "Measured simulation result"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Check",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Simulator",
+              "NVC 1.23.0, LLVM 23.1.1; VHDL-2008"
+            ],
+            [
+              "Hidden values / logits",
+              "16,384 / 16,384 and 2,560 / 2,560 match"
+            ],
+            [
+              "Predictions",
+              "256 / 256 match the golden model"
+            ],
+            [
+              "Ground-truth labels",
+              "253 / 256 correct (98.83% on this stored subset)"
+            ],
+            [
+              "Accepted-start latency",
+              "25,557 cycles for every image"
+            ],
+            [
+              "Negative checker tests",
+              "Corrupt hidden, logit, prediction and short deadline all rejected"
+            ]
+          ],
+          "widths": [
+            160,
+            340
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Console evidence"
+        },
+        {
+          "type": "code",
+          "text": "hidden[0] got=435 expected=435 PASS\nhidden[63] got=23 expected=23 PASS\nlogit[0] got=-58931 expected=-58931 PASS\nlogit[9] got=-46554 expected=-46554 PASS\nR5 PASS images=256 hidden_checks=16384\nlogit_checks=2560 prediction_checks=256 label_matches=253"
+        },
+        {
+          "type": "p",
+          "text": "The completion summary above wraps across lines for readability. The full simulator transcript is evidence/verified_nvc_256.log; reference provenance and checker-failure evidence accompany it. Numeric_std reports initialization metavalue warnings before synchronous reset; the final run has no warnings after time zero. XSim has not been run on this machine."
+        },
+        {
+          "type": "p",
+          "text": "Label mismatches occur at image 149 (prediction 4, label 2), image 217 (5 versus 6), and image 247 (6 versus 4). The hardware agrees with the golden model on all three. Golden agreement measures implementation correctness; agreement with labels measures classification accuracy."
+        }
+      ]
+    },
+    {
+      "title": "Prediction Results and Implementation Status",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "First sixteen stored images"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Image",
+            "Golden",
+            "RTL",
+            "Label",
+            "Image",
+            "Golden",
+            "RTL",
+            "Label"
+          ],
+          "rows": [
+            [
+              "0",
+              "7",
+              "7",
+              "7",
+              "8",
+              "5",
+              "5",
+              "5"
+            ],
+            [
+              "1",
+              "2",
+              "2",
+              "2",
+              "9",
+              "9",
+              "9",
+              "9"
+            ],
+            [
+              "2",
+              "1",
+              "1",
+              "1",
+              "10",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "3",
+              "0",
+              "0",
+              "0",
+              "11",
+              "6",
+              "6",
+              "6"
+            ],
+            [
+              "4",
+              "4",
+              "4",
+              "4",
+              "12",
+              "9",
+              "9",
+              "9"
+            ],
+            [
+              "5",
+              "1",
+              "1",
+              "1",
+              "13",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "6",
+              "4",
+              "4",
+              "4",
+              "14",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "7",
+              "9",
+              "9",
+              "9",
+              "15",
+              "5",
+              "5",
+              "5"
+            ]
+          ],
+          "widths": [
+            62.5,
+            62.5,
+            62.5,
+            62.5,
+            62.5,
+            62.5,
+            62.5,
+            62.5
+          ]
+        },
+        {
+          "type": "p",
+          "text": "All sixteen predictions shown agree with both the golden model and labels. The 256-image run checks every stored image. A valid result is accepted only after a fresh start and exactly 64 hidden writes plus 10 logits. A bounded timeout prevents stalled hardware from producing an apparent successful run."
+        },
+        {
+          "type": "h",
+          "text": "Vivado measurements to complete"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Required result",
+            "Current status / entry to replace"
+          ],
+          "rows": [
+            [
+              "Target and clock",
+              "ZedBoard XC7Z020; candidate part xc7z020clg484-1; confirm exact board part. 10 ns constraint supplied."
+            ],
+            [
+              "Actual LUT utilization",
+              "PENDING - paste the implementation report value and capacity."
+            ],
+            [
+              "Actual FF utilization",
+              "PENDING - paste the implementation report value and capacity."
+            ],
+            [
+              "Actual BRAM utilization",
+              "PENDING - report RAMB36 / RAMB18 or BRAM tile equivalents consistently."
+            ],
+            [
+              "Actual DSP utilization",
+              "PENDING - paste the implementation report value."
+            ],
+            [
+              "Worst negative slack at 100 MHz",
+              "PENDING - paste the implemented timing summary, including WNS in ns."
+            ],
+            [
+              "Bitstream and DRC",
+              "PENDING - confirm successful implementation, DRC and bitstream generation."
+            ],
+            [
+              "On-board latency",
+              "PENDING if measured; the current 25,557-cycle value is from RTL simulation."
+            ]
+          ],
+          "widths": [
+            160,
+            340
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The source archive contains no Vivado project, synthesis report, implementation report or bitstream. The handoff includes a project-creation script and an XSim rerun command, but neither is presented as a completed Vivado run. Keep the board debounce default of 20 bits for synthesis."
+        },
+        {
+          "type": "h",
+          "text": "References"
+        },
+        {
+          "type": "p",
+          "text": "[1] CDA 4253, Final Project MNIST Digit Classifier on the ZedBoard, Fall 2026, supplied main (2).pdf, sections 2-8. The unrelated robot-navigation assignment does not govern this design."
+        },
+        {
+          "type": "p",
+          "text": "[2] Course repository, scripts/gen_test_vectors.py and fpga_export, revision 0eb5da452d2c817e2b528d090f1e092506635faf. https://github.com/KasraAhmadi/MNIST_FPGA"
+        },
+        {
+          "type": "p",
+          "text": "[3] AMD, 7 Series FPGAs Memory Resources User Guide UG473, v1.14, tables 1-13 and 1-14; RAMB18E1 library documentation UG953. Physical BRAM configurations inform the estimate on page 3."
+        }
+      ]
+    },
+    {
+      "title": "On Board Evidence Pending",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "R6 requires an implemented bitstream and a working ZedBoard demonstration. The following entries reserve space for genuine board photographs and observations. None of the values below is claimed as an observed hardware result. The images are suggested test selections from the verified golden outputs."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Image switch index",
+            "Expected digit",
+            "Expected LD3..LD0",
+            "Observed result"
+          ],
+          "rows": [
+            [
+              "0",
+              "7",
+              "0111",
+              "PENDING"
+            ],
+            [
+              "1",
+              "2",
+              "0010",
+              "PENDING"
+            ],
+            [
+              "2",
+              "1",
+              "0001",
+              "PENDING"
+            ]
+          ],
+          "widths": [
+            125,
+            95,
+            140,
+            140
+          ]
+        },
+        {
+          "type": "diagram",
+          "kind": "photos"
+        },
+        {
+          "type": "p",
+          "text": "For each photograph, keep the switch selection, predicted-digit LEDs and valid LED visible. Identify the stored image index and expected digit in the caption, and record the actual observed output. LD6 should indicate a label match for these three selected cases. Replace the placeholders with photos from the real programmed board."
+        },
+        {
+          "type": "p",
+          "text": "No on-board self-test counter is implemented in the supplied design. The 253/256 count in this report comes from simulation and is not an on-board self-test result. If a self-test is later added, record its observed count separately."
+        },
+        {
+          "type": "p",
+          "text": "Submission completion: fill the Vivado measurements, verify the board observations, insert the team's own problems and solutions section, and confirm both authors. This draft occupies six pages; keep the completed report at eight pages or fewer."
+        }
+      ]
+    }
+  ]
+}

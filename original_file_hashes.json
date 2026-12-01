@@ -1,0 +1,116 @@
+[
+  {
+    "file": "constrs_1/imports/supp/Zedboard-Master.xdc",
+    "original_sha256": "347693f13aee02aeed2699cb04b998d55dcaa4dde5128c6c2dff4e7c513f52b3",
+    "delivered_sha256": "347693f13aee02aeed2699cb04b998d55dcaa4dde5128c6c2dff4e7c513f52b3",
+    "changed": false
+  },
+  {
+    "file": "constrs_1/new/mnist_accelerator.xdc",
+    "original_sha256": "04f37dc4ba7b528dbe460d06c25774af7fbb91e0f15692a0ebe142f93a8a12a1",
+    "delivered_sha256": "04f37dc4ba7b528dbe460d06c25774af7fbb91e0f15692a0ebe142f93a8a12a1",
+    "changed": false
+  },
+  {
+    "file": "sim_1/new/top_tb.vhd",
+    "original_sha256": "dd93b240b54308020f19a3415e51b19836c2955a94b1744e6b6be668acd12ea8",
+    "delivered_sha256": "49d4e468d7748bc172339c872474a107d07a574e8582573b3e7964860235496a",
+    "changed": true
+  },
+  {
+    "file": "sources_1/imports/fpga_export/b1.mem",
+    "original_sha256": "3e34df15c6d0b25263f815e9b114abe119f99b0ce61265dcb85ce574d35691c0",
+    "delivered_sha256": "3e34df15c6d0b25263f815e9b114abe119f99b0ce61265dcb85ce574d35691c0",
+    "changed": false
+  },
+  {
+    "file": "sources_1/imports/fpga_export/b2.mem",
+    "original_sha256": "521bdf34fa296fb4987d0150009ce0b75c619ed95cf250a7c0eaca9c250a8874",
+    "delivered_sha256": "521bdf34fa296fb4987d0150009ce0b75c619ed95cf250a7c0eaca9c250a8874",
+    "changed": false
+  },
+  {
+    "file": "sources_1/imports/fpga_export/w1.mem",
+    "original_sha256": "417692db86cb202a77bbc99717adf3fbc0fe84ca4eb2ee7b9ec5e01ae637dff1",
+    "delivered_sha256": "417692db86cb202a77bbc99717adf3fbc0fe84ca4eb2ee7b9ec5e01ae637dff1",
+    "changed": false
+  },
+  {
+    "file": "sources_1/imports/fpga_export/w2.mem",
+    "original_sha256": "f192371aecaaf8123351fc0b4ed96c44dfb881d03a11400772173a31c1bb25e3",
+    "delivered_sha256": "f192371aecaaf8123351fc0b4ed96c44dfb881d03a11400772173a31c1bb25e3",
+    "changed": false
+  },
+  {
+    "file": "sources_1/imports/sim_data/images_784.mem",
+    "original_sha256": "891ba9d94ec9677caf9445481a1e2d89cf6ea78f2f59f60ca1c7fbdc4337c151",
+    "delivered_sha256": "891ba9d94ec9677caf9445481a1e2d89cf6ea78f2f59f60ca1c7fbdc4337c151",
+    "changed": false
+  },
+  {
+    "file": "sources_1/imports/sim_data/labels.mem",
+    "original_sha256": "779e386b3cfa2e3bdc8697c3decaf058f4d8a94fa674d378122170037c0d4f36",
+    "delivered_sha256": "779e386b3cfa2e3bdc8697c3decaf058f4d8a94fa674d378122170037c0d4f36",
+    "changed": false
+  },
+  {
+    "file": "sources_1/new/arg_max.vhd",
+    "original_sha256": "d70e7a4673cd008bad9fe9266cae9e4b87e611792047664506a4f9819aa6e690",
+    "delivered_sha256": "d70e7a4673cd008bad9fe9266cae9e4b87e611792047664506a4f9819aa6e690",
+    "changed": false
+  },
+  {
+    "file": "sources_1/new/db_fsm.vhd",
+    "original_sha256": "145d31d71f25260b24be950b73dec2458156454099fab82c43173eabd5f3e85b",
+    "delivered_sha256": "cbc500f184a7ea74048a89dd4515fafc8367841d9b5244480528a57616fdc00c",
+    "changed": true
+  },
+  {
+    "file": "sources_1/new/inference_handler.vhd",
+    "original_sha256": "d7b2987bb134967b3f46402199d959031223ce2bd63155e13bf0df8f66456605",
+    "delivered_sha256": "d7b2987bb134967b3f46402199d959031223ce2bd63155e13bf0df8f66456605",
+    "changed": false
+  },
+  {
+    "file": "sources_1/new/processing_elements.vhd",
+    "original_sha256": "7dbe5d148f3a30ff8fab646f2ca67fe6188b851bdb62013f4d3212602c0be2b2",
+    "delivered_sha256": "7dbe5d148f3a30ff8fab646f2ca67fe6188b851bdb62013f4d3212602c0be2b2",
+    "changed": false
+  },
+  {
+    "file": "sources_1/new/ram.vhd",
+    "original_sha256": "4bd472144cb72efd019750066e2f38d794d76110dca33c2bb7c172b88962f02b",
+    "delivered_sha256": "4bd472144cb72efd019750066e2f38d794d76110dca33c2bb7c172b88962f02b",
+    "changed": false
+  },
+  {
+    "file": "sources_1/new/relu.vhd",
+    "original_sha256": "95ce79ae7ad5ae882c9dece2fa91ed9f5674fc8bc5858187404a44be2a0ff517",
+    "delivered_sha256": "95ce79ae7ad5ae882c9dece2fa91ed9f5674fc8bc5858187404a44be2a0ff517",
+    "changed": false
+  },
+  {
+    "file": "sources_1/new/rising_edge_detector.vhd",
+    "original_sha256": "74957c019255275802fbd901d9902f18e1a9daa33b880bfff06d8490a2a1aa35",
+    "delivered_sha256": "74957c019255275802fbd901d9902f18e1a9daa33b880bfff06d8490a2a1aa35",
+    "changed": false
+  },
+  {
+    "file": "sources_1/new/rom.vhd",
+    "original_sha256": "22e3f103f30e59b45954f0091747a36998116a6ee881fcec0b1dcf9c0b329940",
+    "delivered_sha256": "2f0002fbc585990eda5df2ca2bc895181217f6199e419e887f173ebaa227f65f",
+    "changed": true
+  },
+  {
+    "file": "sources_1/new/rom_sp.vhd",
+    "original_sha256": "568cbe775f7a9ef405bd39e8d89d1fea2fdcb974abc3ed7e654f5019db73b44b",
+    "delivered_sha256": "6e1e02eb9075e752675f5cd97a5d64291ab2d742da841583205488a6dc3006f1",
+    "changed": true
+  },
+  {
+    "file": "sources_1/new/top.vhd",
+    "original_sha256": "a28b38420350fefe9c24356dc8561d105bf3ca787c4f89d2bb27a84e2d9109e1",
+    "delivered_sha256": "ac5a910b9fdf11ea63aca182c3d1ff5ba2b052d9a5def23d9941615c870791c4",
+    "changed": true
+  }
+]

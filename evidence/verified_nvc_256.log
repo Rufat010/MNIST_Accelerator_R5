@@ -1,0 +1,698 @@
+COMMAND ['/opt/homebrew/bin/nvc', '--std=2008', '-a', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/r5_probe_pkg.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/ram.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/db_fsm.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/rising_edge_detector.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/processing_elements.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/relu.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/arg_max.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/inference_handler.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd', '/Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd']
+COMMAND ['/opt/homebrew/bin/nvc', '--std=2008', '-e', '-gNUM_IMAGES=256', '-gDEBOUNCE_BITS=4', '-gCORE_TIMEOUT=30000', 'top_tb']
+COMMAND ['/opt/homebrew/bin/nvc', '--std=2008', '-r', 'top_tb', '--exit-severity=error']
+** Warning: 0ms+0: NUMERIC_STD."=": metavalue detected, returning FALSE
+   Function "=" [UNRESOLVED_UNSIGNED, NATURAL return BOOLEAN] at lib/ieee.08/numeric_std-body.vhdl:1862
+   Process :top_tb:u0:start_debouncer:_p2 at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/db_fsm.vhd:67
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_SIGNED return INTEGER] at lib/ieee.08/numeric_std-body.vhdl:3053
+   Port conversion at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:89
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_SIGNED return INTEGER] at lib/ieee.08/numeric_std-body.vhdl:3053
+   Port conversion at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:90
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_SIGNED return INTEGER] at lib/ieee.08/numeric_std-body.vhdl:3053
+   Port conversion at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:91
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_SIGNED return INTEGER] at lib/ieee.08/numeric_std-body.vhdl:3053
+   Port conversion at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:92
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_SIGNED return INTEGER] at lib/ieee.08/numeric_std-body.vhdl:3053
+   Port conversion at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:93
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_SIGNED return INTEGER] at lib/ieee.08/numeric_std-body.vhdl:3053
+   Port conversion at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/top.vhd:94
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_UNSIGNED return NATURAL] at lib/ieee.08/numeric_std-body.vhdl:3024
+   Process :top_tb:u0:hidden_ram:_p1 at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/ram.vhd:66
+** Warning: 0ms+0: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_UNSIGNED return NATURAL] at lib/ieee.08/numeric_std-body.vhdl:3024
+   Process :top_tb:u0:hidden_ram:_p2 at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/ram.vhd:67
+** Warning: 0ms+1: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+   Function TO_INTEGER [UNRESOLVED_UNSIGNED return NATURAL] at lib/ieee.08/numeric_std-body.vhdl:3024
+   Process :top_tb:u0:hidden_ram:_p2 at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sources_1/new/ram.vhd:67
+** Note: 4495ns+0: R5 hidden[0] got=435 expected=435 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 8435ns+0: R5 hidden[1] got=236 expected=236 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 12375ns+0: R5 hidden[2] got=205 expected=205 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 16315ns+0: R5 hidden[3] got=233 expected=233 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 20255ns+0: R5 hidden[4] got=81 expected=81 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 24195ns+0: R5 hidden[5] got=105 expected=105 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 28135ns+0: R5 hidden[6] got=415 expected=415 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 32075ns+0: R5 hidden[7] got=144 expected=144 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 36015ns+0: R5 hidden[8] got=405 expected=405 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 39955ns+0: R5 hidden[9] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 43895ns+0: R5 hidden[10] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 47835ns+0: R5 hidden[11] got=64 expected=64 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 51775ns+0: R5 hidden[12] got=492 expected=492 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 55715ns+0: R5 hidden[13] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 59655ns+0: R5 hidden[14] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 63595ns+0: R5 hidden[15] got=21 expected=21 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 67535ns+0: R5 hidden[16] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 71475ns+0: R5 hidden[17] got=110 expected=110 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 75415ns+0: R5 hidden[18] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 79355ns+0: R5 hidden[19] got=107 expected=107 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 83295ns+0: R5 hidden[20] got=221 expected=221 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 87235ns+0: R5 hidden[21] got=61 expected=61 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 91175ns+0: R5 hidden[22] got=156 expected=156 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 95115ns+0: R5 hidden[23] got=452 expected=452 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 99055ns+0: R5 hidden[24] got=121 expected=121 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 102995ns+0: R5 hidden[25] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 106935ns+0: R5 hidden[26] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 110875ns+0: R5 hidden[27] got=440 expected=440 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 114815ns+0: R5 hidden[28] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 118755ns+0: R5 hidden[29] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 122695ns+0: R5 hidden[30] got=127 expected=127 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 126635ns+0: R5 hidden[31] got=218 expected=218 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 130575ns+0: R5 hidden[32] got=33 expected=33 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 134515ns+0: R5 hidden[33] got=27 expected=27 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 138455ns+0: R5 hidden[34] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 142395ns+0: R5 hidden[35] got=237 expected=237 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 146335ns+0: R5 hidden[36] got=673 expected=673 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 150275ns+0: R5 hidden[37] got=480 expected=480 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 154215ns+0: R5 hidden[38] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 158155ns+0: R5 hidden[39] got=280 expected=280 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 162095ns+0: R5 hidden[40] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 166035ns+0: R5 hidden[41] got=119 expected=119 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 169975ns+0: R5 hidden[42] got=177 expected=177 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 173915ns+0: R5 hidden[43] got=362 expected=362 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 177855ns+0: R5 hidden[44] got=144 expected=144 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 181795ns+0: R5 hidden[45] got=249 expected=249 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 185735ns+0: R5 hidden[46] got=9 expected=9 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 189675ns+0: R5 hidden[47] got=47 expected=47 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 193615ns+0: R5 hidden[48] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 197555ns+0: R5 hidden[49] got=489 expected=489 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 201495ns+0: R5 hidden[50] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 205435ns+0: R5 hidden[51] got=384 expected=384 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 209375ns+0: R5 hidden[52] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 213315ns+0: R5 hidden[53] got=677 expected=677 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 217255ns+0: R5 hidden[54] got=270 expected=270 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 221195ns+0: R5 hidden[55] got=363 expected=363 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 225135ns+0: R5 hidden[56] got=274 expected=274 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 229075ns+0: R5 hidden[57] got=430 expected=430 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 233015ns+0: R5 hidden[58] got=365 expected=365 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 236955ns+0: R5 hidden[59] got=0 expected=0 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 240895ns+0: R5 hidden[60] got=147 expected=147 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 244835ns+0: R5 hidden[61] got=547 expected=547 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 248775ns+0: R5 hidden[62] got=221 expected=221 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 252715ns+0: R5 hidden[63] got=23 expected=23 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 253055ns+0: R5 logit[0] got=-58931 expected=-58931 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 253395ns+0: R5 logit[1] got=-172892 expected=-172892 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 253735ns+0: R5 logit[2] got=-15305 expected=-15305 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 254075ns+0: R5 logit[3] got=-10076 expected=-10076 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 254415ns+0: R5 logit[4] got=-117444 expected=-117444 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 254755ns+0: R5 logit[5] got=-59823 expected=-59823 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 255095ns+0: R5 logit[6] got=-173423 expected=-173423 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 255435ns+0: R5 logit[7] got=105257 expected=105257 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 255775ns+0: R5 logit[8] got=-51217 expected=-51217 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 256115ns+0: R5 logit[9] got=-46554 expected=-46554 PASS
+   Process :top_tb:monitor at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:63
+** Note: 256126ns+0: R5 image=0 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 512926ns+0: R5 image=1 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 769726ns+0: R5 image=2 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 1026526ns+0: R5 image=3 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 1283326ns+0: R5 image=4 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 1540126ns+0: R5 image=5 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 1796926ns+0: R5 image=6 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 2053726ns+0: R5 image=7 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 2310526ns+0: R5 image=8 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 2567326ns+0: R5 image=9 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 2824126ns+0: R5 image=10 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 3080926ns+0: R5 image=11 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 3337726ns+0: R5 image=12 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 3594526ns+0: R5 image=13 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 3851326ns+0: R5 image=14 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 4108126ns+0: R5 image=15 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 4364926ns+0: R5 image=16 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 4621726ns+0: R5 image=17 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 4878526ns+0: R5 image=18 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 5135326ns+0: R5 image=19 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 5392126ns+0: R5 image=20 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 5648926ns+0: R5 image=21 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 5905726ns+0: R5 image=22 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 6162526ns+0: R5 image=23 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 6419326ns+0: R5 image=24 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 6676126ns+0: R5 image=25 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 6932926ns+0: R5 image=26 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 7189726ns+0: R5 image=27 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 7446526ns+0: R5 image=28 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 7703326ns+0: R5 image=29 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 7960126ns+0: R5 image=30 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 8216926ns+0: R5 image=31 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 8473726ns+0: R5 image=32 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 8730526ns+0: R5 image=33 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 8987326ns+0: R5 image=34 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 9244126ns+0: R5 image=35 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 9500926ns+0: R5 image=36 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 9757726ns+0: R5 image=37 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 10014526ns+0: R5 image=38 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 10271326ns+0: R5 image=39 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 10528126ns+0: R5 image=40 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 10784926ns+0: R5 image=41 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 11041726ns+0: R5 image=42 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 11298526ns+0: R5 image=43 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 11555326ns+0: R5 image=44 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 11812126ns+0: R5 image=45 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 12068926ns+0: R5 image=46 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 12325726ns+0: R5 image=47 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 12582526ns+0: R5 image=48 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 12839326ns+0: R5 image=49 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 13096126ns+0: R5 image=50 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 13352926ns+0: R5 image=51 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 13609726ns+0: R5 image=52 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 13866526ns+0: R5 image=53 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 14123326ns+0: R5 image=54 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 14380126ns+0: R5 image=55 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 14636926ns+0: R5 image=56 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 14893726ns+0: R5 image=57 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 15150526ns+0: R5 image=58 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 15407326ns+0: R5 image=59 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 15664126ns+0: R5 image=60 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 15920926ns+0: R5 image=61 prediction=8 golden=8 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 16177726ns+0: R5 image=62 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 16434526ns+0: R5 image=63 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 16691326ns+0: R5 image=64 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 16948126ns+0: R5 image=65 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 17204926ns+0: R5 image=66 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 17461726ns+0: R5 image=67 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 17718526ns+0: R5 image=68 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 17975326ns+0: R5 image=69 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 18232126ns+0: R5 image=70 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 18488926ns+0: R5 image=71 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 18745726ns+0: R5 image=72 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 19002526ns+0: R5 image=73 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 19259326ns+0: R5 image=74 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 19516126ns+0: R5 image=75 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 19772926ns+0: R5 image=76 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 20029726ns+0: R5 image=77 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 20286526ns+0: R5 image=78 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 20543326ns+0: R5 image=79 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 20800126ns+0: R5 image=80 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 21056926ns+0: R5 image=81 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 21313726ns+0: R5 image=82 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 21570526ns+0: R5 image=83 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 21827326ns+0: R5 image=84 prediction=8 golden=8 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 22084126ns+0: R5 image=85 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 22340926ns+0: R5 image=86 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 22597726ns+0: R5 image=87 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 22854526ns+0: R5 image=88 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 23111326ns+0: R5 image=89 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 23368126ns+0: R5 image=90 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 23624926ns+0: R5 image=91 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 23881726ns+0: R5 image=92 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 24138526ns+0: R5 image=93 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 24395326ns+0: R5 image=94 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 24652126ns+0: R5 image=95 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 24908926ns+0: R5 image=96 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 25165726ns+0: R5 image=97 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 25422526ns+0: R5 image=98 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 25679326ns+0: R5 image=99 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 25936126ns+0: R5 image=100 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 26192926ns+0: R5 image=101 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 26449726ns+0: R5 image=102 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 26706526ns+0: R5 image=103 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 26963326ns+0: R5 image=104 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 27220126ns+0: R5 image=105 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 27476926ns+0: R5 image=106 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 27733726ns+0: R5 image=107 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 27990526ns+0: R5 image=108 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 28247326ns+0: R5 image=109 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 28504126ns+0: R5 image=110 prediction=8 golden=8 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 28760926ns+0: R5 image=111 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 29017726ns+0: R5 image=112 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 29274526ns+0: R5 image=113 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 29531326ns+0: R5 image=114 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 29788126ns+0: R5 image=115 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 30044926ns+0: R5 image=116 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 30301726ns+0: R5 image=117 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 30558526ns+0: R5 image=118 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 30815326ns+0: R5 image=119 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 31072126ns+0: R5 image=120 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 31328926ns+0: R5 image=121 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 31585726ns+0: R5 image=122 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 31842526ns+0: R5 image=123 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 32099326ns+0: R5 image=124 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 32356126ns+0: R5 image=125 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 32612926ns+0: R5 image=126 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 32869726ns+0: R5 image=127 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 33126526ns+0: R5 image=128 prediction=8 golden=8 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 33383326ns+0: R5 image=129 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 33640126ns+0: R5 image=130 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 33896926ns+0: R5 image=131 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 34153726ns+0: R5 image=132 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 34410526ns+0: R5 image=133 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 34667326ns+0: R5 image=134 prediction=8 golden=8 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 34924126ns+0: R5 image=135 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 35180926ns+0: R5 image=136 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 35437726ns+0: R5 image=137 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 35694526ns+0: R5 image=138 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 35951326ns+0: R5 image=139 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 36208126ns+0: R5 image=140 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 36464926ns+0: R5 image=141 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 36721726ns+0: R5 image=142 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 36978526ns+0: R5 image=143 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 37235326ns+0: R5 image=144 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 37492126ns+0: R5 image=145 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 37748926ns+0: R5 image=146 prediction=8 golden=8 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 38005726ns+0: R5 image=147 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 38262526ns+0: R5 image=148 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 38519326ns+0: R5 image=149 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 38776126ns+0: R5 image=150 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 39032926ns+0: R5 image=151 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 39289726ns+0: R5 image=152 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 39546526ns+0: R5 image=153 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 39803326ns+0: R5 image=154 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 40060126ns+0: R5 image=155 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 40316926ns+0: R5 image=156 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 40573726ns+0: R5 image=157 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 40830526ns+0: R5 image=158 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 41087326ns+0: R5 image=159 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 41344126ns+0: R5 image=160 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 41600926ns+0: R5 image=161 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 41857726ns+0: R5 image=162 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 42114526ns+0: R5 image=163 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 42371326ns+0: R5 image=164 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 42628126ns+0: R5 image=165 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 42884926ns+0: R5 image=166 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 43141726ns+0: R5 image=167 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 43398526ns+0: R5 image=168 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 43655326ns+0: R5 image=169 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 43912126ns+0: R5 image=170 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 44168926ns+0: R5 image=171 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 44425726ns+0: R5 image=172 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 44682526ns+0: R5 image=173 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 44939326ns+0: R5 image=174 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 45196126ns+0: R5 image=175 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 45452926ns+0: R5 image=176 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 45709726ns+0: R5 image=177 prediction=8 golden=8 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 45966526ns+0: R5 image=178 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 46223326ns+0: R5 image=179 prediction=8 golden=8 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 46480126ns+0: R5 image=180 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 46736926ns+0: R5 image=181 prediction=8 golden=8 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 46993726ns+0: R5 image=182 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 47250526ns+0: R5 image=183 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 47507326ns+0: R5 image=184 prediction=8 golden=8 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 47764126ns+0: R5 image=185 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 48020926ns+0: R5 image=186 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 48277726ns+0: R5 image=187 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 48534526ns+0: R5 image=188 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 48791326ns+0: R5 image=189 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 49048126ns+0: R5 image=190 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 49304926ns+0: R5 image=191 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 49561726ns+0: R5 image=192 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 49818526ns+0: R5 image=193 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 50075326ns+0: R5 image=194 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 50332126ns+0: R5 image=195 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 50588926ns+0: R5 image=196 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 50845726ns+0: R5 image=197 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 51102526ns+0: R5 image=198 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 51359326ns+0: R5 image=199 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 51616126ns+0: R5 image=200 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 51872926ns+0: R5 image=201 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 52129726ns+0: R5 image=202 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 52386526ns+0: R5 image=203 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 52643326ns+0: R5 image=204 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 52900126ns+0: R5 image=205 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 53156926ns+0: R5 image=206 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 53413726ns+0: R5 image=207 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 53670526ns+0: R5 image=208 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 53927326ns+0: R5 image=209 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 54184126ns+0: R5 image=210 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 54440926ns+0: R5 image=211 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 54697726ns+0: R5 image=212 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 54954526ns+0: R5 image=213 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 55211326ns+0: R5 image=214 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 55468126ns+0: R5 image=215 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 55724926ns+0: R5 image=216 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 55981726ns+0: R5 image=217 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 56238526ns+0: R5 image=218 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 56495326ns+0: R5 image=219 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 56752126ns+0: R5 image=220 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 57008926ns+0: R5 image=221 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 57265726ns+0: R5 image=222 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 57522526ns+0: R5 image=223 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 57779326ns+0: R5 image=224 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 58036126ns+0: R5 image=225 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 58292926ns+0: R5 image=226 prediction=8 golden=8 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 58549726ns+0: R5 image=227 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 58806526ns+0: R5 image=228 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 59063326ns+0: R5 image=229 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 59320126ns+0: R5 image=230 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 59576926ns+0: R5 image=231 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 59833726ns+0: R5 image=232 prediction=8 golden=8 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 60090526ns+0: R5 image=233 prediction=8 golden=8 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 60347326ns+0: R5 image=234 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 60604126ns+0: R5 image=235 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 60860926ns+0: R5 image=236 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 61117726ns+0: R5 image=237 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 61374526ns+0: R5 image=238 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 61631326ns+0: R5 image=239 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 61888126ns+0: R5 image=240 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 62144926ns+0: R5 image=241 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 62401726ns+0: R5 image=242 prediction=8 golden=8 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 62658526ns+0: R5 image=243 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 62915326ns+0: R5 image=244 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 63172126ns+0: R5 image=245 prediction=3 golden=3 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 63428926ns+0: R5 image=246 prediction=0 golden=0 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 63685726ns+0: R5 image=247 prediction=6 golden=6 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 63942526ns+0: R5 image=248 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 64199326ns+0: R5 image=249 prediction=2 golden=2 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 64456126ns+0: R5 image=250 prediction=4 golden=4 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 64712926ns+0: R5 image=251 prediction=1 golden=1 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 64969726ns+0: R5 image=252 prediction=9 golden=9 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 65226526ns+0: R5 image=253 prediction=5 golden=5 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 65483326ns+0: R5 image=254 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 65740126ns+0: R5 image=255 prediction=7 golden=7 hidden=64/64 logits=10/10 PASS latency_cycles=25557
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 65740846ns+0: R5 PASS images=256 hidden_checks=16384 logit_checks=2560 prediction_checks=256 label_matches=253
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:121
+** Note: 65740846ns+0: FINISH called
+   Procedure FINISH [] at lib/std.08/env-body.vhd:42
+   Process :top_tb:stimulus at /Users/rufat/Documents/Codex/2026-11-24/referenced-chatgpt-conversation-this-is-an/outputs/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd:179

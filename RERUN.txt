@@ -1,0 +1,99 @@
+MNIST R5 handoff
+===============
+Use this folder as a NEW copy. Do not replace your partner's working folder blindly.
+The original ZIP is unchanged. Review changes.patch and CHANGES.txt before merging.
+
+Quick simulation (tested on this Mac with NVC 1.23.0 and Python 3)
+----------------------------------------------------------------
+Open a terminal in this extracted project folder:
+    python3 scripts/run_sim.py --simulator nvc --images 256
+On Windows, use python instead of python3 if needed.
+A minimum-size check is:
+    python3 scripts/run_sim.py --simulator nvc --images 16
+NVC installation documentation: https://www.nickg.me.uk/nvc/readme.html
+The runner generates golden files, compiles VHDL-2008 in dependency order,
+runs until std.env.finish, and requires the R5 PASS completion marker.
+Any mismatch, unknown sampled data, missing/duplicate/out-of-order value,
+inference timeout, compile error, or missing completion marker fails the run.
+
+Expected 256-image completion:
+    R5 PASS images=256 hidden_checks=16384 logit_checks=2560 prediction_checks=256 label_matches=253
+Expected accepted-start-to-valid latency: 25557 cycles for each image.
+This is 255.57 microseconds at a 10 ns clock period; timing closure is pending.
+The model agrees with all RTL predictions, including the 3 shared label errors.
+
+Vivado XSim standalone rerun (provided, not run here)
+----------------------------------------------------
+Open a Vivado command prompt, change to THIS project folder, then:
+    python scripts/run_sim.py --simulator xsim --images 256
+Requires python, xvhdl, xelab and xsim on PATH. Use VHDL-2008-capable Vivado.
+The script sets the working directory so the team's original relative .mem paths
+resolve. It compiles r5_probe_pkg.vhd before top.vhd and top_tb.vhd last.
+Do not launch from an arbitrary working directory without staging the data.
+The standalone runner is the simplest way to rerun the R5 bench in XSim.
+Vivado is unavailable here; XSim compatibility and tool-specific options remain
+unverified until this command passes on the team's Windows/Linux installation.
+
+Optional GUI project (provided, not run here)
+---------------------------------------------
+    vivado -mode batch -source scripts/create_vivado_project.tcl
+Open vivado_r5/mnist_r5.xpr. The script refuses to overwrite an existing folder.
+It uses xc7z020clg484-1, the supplied active XDC, and VHDL-2008. Confirm the part
+against your board/project. It stages the original ../imports memory layout
+and the golden directory for Vivado's normal simulation/run subdirectories.
+If reusing an existing project instead, add r5_probe_pkg.vhd as simulation-only,
+compile it before top.vhd, add top_tb.vhd as the simulation top, and use the
+standalone runner or reproduce its paths. Do not add the generic Zedboard-Master
+XDC alongside the active mnist_accelerator.xdc unless you intentionally need it.
+The source-set top is top; simulation top is top_tb. Both source files modified
+for ROM fixes must be used. Never use fast debounce settings for the bitstream.
+
+Debounce and synthesis
+----------------------
+Top and db_fsm default to 20 counter bits, preserving the board timing. top_tb
+explicitly chooses 4 for quick simulation. Its button wait is derived from this
+value, not a hard-coded time. For the real debounce duration:
+    python scripts/run_sim.py --simulator nvc --images 16 --debounce-bits 20
+This long-duration run was not performed here. Full-board debounce, asynchronous
+switch/button behavior and physical operation still need hardware validation.
+Read-only probe assignments are inside synthesis translate_off/on. No debug
+ports were added. The simulation package is not a synthesis source.
+
+Other checks
+------------
+    python scripts/test_checker.py
+This creates isolated temporary copies and proves hidden, logit, prediction and
+timeout failures are rejected. Main golden values are never altered.
+    python scripts/run_sim.py --simulator ghdl --images 256
+GHDL path is supplied but not verified here. NVC was the available simulator used.
+
+Official reference reproducibility
+----------------------------------
+    git clone https://github.com/KasraAhmadi/MNIST_FPGA.git course_reference
+    git -C course_reference checkout 0eb5da452d2c817e2b528d090f1e092506635faf
+    python scripts/verify_course_reference.py course_reference
+This imports the unmodified official golden() function and feeds the existing
+256 team images to it. It does not train or download new MNIST images, and needs
+no torch/numpy. It verifies byte-identical weights and every intermediate result.
+Do not confuse labels.mem (ground truth) with golden predictions.
+
+What remains for the final submission
+------------------------------------
+1. Run XSim on the team's Vivado installation and keep its PASS log.
+2. Synthesize/implement with top's board debounce default; retain actual LUT,
+   FF, BRAM, DSP utilization and 100 MHz timing summary (WNS). Generate bitstream.
+3. Test on the ZedBoard, retaining real photos for at least 3 image selections
+   with valid and predicted-digit LEDs visible. Record observed values.
+4. Fill pending report measurements/photos, add the partner's own problems and
+   solutions section, and confirm BOTH names. The draft is 6 pages, leaving up
+   to 2 pages for that section within the 8-page total. Recheck pagination.
+5. Include the working Vivado project and generated outputs in the final ZIP.
+   This handoff ZIP has sources, test evidence and a draft report, no .bit/.xpr.
+
+Report editing
+--------------
+report.pdf is the six-page draft. report_content.json holds editable text and
+page content; scripts/build_report.py rebuilds it using ReportLab. The build
+script also writes report_draft.md for convenient text editing/reference.
+    python scripts/build_report.py
+Requires reportlab; report PDF must be reviewed after any content changes.

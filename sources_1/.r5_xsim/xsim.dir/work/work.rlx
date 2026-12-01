@@ -1,0 +1,16 @@
+0.7
+2020.2
+Oct 13 2023
+20:47:58
+C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sim_1/new/r5_probe_pkg.vhd,1796105743,vhdl2008,C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd;C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/top.vhd,,,r5_probe_pkg,,,,,,,,
+C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd,1796105743,vhdl2008,,,,top_tb,,,,,,,,
+C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/arg_max.vhd,1796105743,vhdl2008,C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/top.vhd,,,arg_max,,,,,,,,
+C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/db_fsm.vhd,1796105743,vhdl2008,C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/top.vhd,,,db_fsm,,,,,,,,
+C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/inference_handler.vhd,1796105743,vhdl2008,C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/top.vhd,,,inference_handler,,,,,,,,
+C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/processing_elements.vhd,1796105743,vhdl2008,C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/top.vhd,,,processing_elements,,,,,,,,
+C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/ram.vhd,1796105743,vhdl2008,C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/top.vhd,,,ram,,,,,,,,
+C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/relu.vhd,1796105743,vhdl2008,C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/top.vhd,,,relu,,,,,,,,
+C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/rising_edge_detector.vhd,1796105743,vhdl2008,C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/top.vhd,,,rising_edge_detector,,,,,,,,
+C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/rom.vhd,1796105743,vhdl2008,C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/top.vhd,,,rom,,,,,,,,
+C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/rom_sp.vhd,1796105743,vhdl2008,C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/top.vhd,,,rom_sp,,,,,,,,
+C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sources_1/new/top.vhd,1796105743,vhdl2008,C:/Users/ridva/Desktop/rufat_fpga/MNIST_Accelerator-R5-handoff/MNIST_Accelerator-R5/sim_1/new/top_tb.vhd,,,top,,,,,,,,

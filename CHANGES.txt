@@ -1,0 +1,76 @@
+Reviewable R5 changes
+=====================
+Original: attached MNIST_Accelerator-main(1).zip. All edits are in a separate copy.
+The original contains HDL, memory files and XDCs, not a Vivado .xpr or bitstream.
+No model weights, images, labels, constraints, processing_elements arithmetic/FSM,
+argmax, hidden RAM, result handler or edge detector were replaced.
+
+Changed original files (five)
+-----------------------------
+sim_1/new/top_tb.vhd
+  Extended the existing top_tb to load integer golden vectors and compare all
+  hidden writes, logits and predictions for 16..256 images (default 256).
+  Checks unknown values, counts/order, new starts, label-match LED and timeouts.
+  Measures accepted-start-to-valid latency. Uses std.env.finish on success
+  instead of the original assertion failure that made success look like failure.
+
+sources_1/new/top.vhd
+  Adds DEBOUNCE_BITS with board default 20 and forwards it to db_fsm.
+  Adds read-only simulation probes inside synthesis translate_off/on; no board
+  ports or core arithmetic changes. The accompanying simulation package is new.
+  Gates the ReLU input to zero except on valid_L1. The shared accumulator also
+  carries layer-2 logits far outside the ReLU input range. Unused layer-2 ReLU
+  conversions produced truncation warnings. Only valid hidden writes use ReLU.
+
+sources_1/new/db_fsm.vhd
+  Replaces hard-coded counter width 20 with generic COUNTER_BITS defaulting to
+  20. Hardware default and state transitions are unchanged. The testbench uses 4.
+
+sources_1/new/rom_sp.vhd
+  Adds the missing partial-a-bank connection. With DATA_WIDTH=784 and 64 bits per
+  bank, the last bank has 16 useful bits. The original a_full/b_full/b_partial
+  generate conditions drove none of those bits. The R5 test caught U values.
+  Decimal labels now use to_unsigned, avoiding signed-overflow warnings for
+  digits 8 and 9 in a 4-bit vector; their intended bit values remain unchanged.
+
+sources_1/new/rom.vhd
+  Registers depth_banked's bank-select index only on rising edges, aligned with
+  the ROM bank data registers. The original process(clock) updated on both edges,
+  selecting the upcoming bank before the corresponding data was registered.
+  After the image-bit fix, the original logic failed image 0 hidden neuron 31
+  (got 215, expected 218). Correcting this enabled all-value comparisons to pass.
+
+Added files
+-----------
+sim_1/new/r5_probe_pkg.vhd: simulation observations, analyzed before top.
+sim_1/golden/: reproducible expectations and input hashes for 256 images.
+scripts/generate_golden.py: scalar integer model from existing memory files.
+scripts/verify_course_reference.py: independent check against course golden().
+scripts/run_sim.py: NVC / GHDL / XSim build and run, with exact PASS requirement.
+scripts/test_checker.py: isolated failing-vector/timeout checks.
+scripts/create_vivado_project.tcl: non-overwriting Vivado project setup (untested).
+scripts/build_report.py and report_content.json: editable report source/builder.
+report.pdf and report_draft.md: six-page draft and text companion.
+evidence/: genuine final-run log, official-model check, checker tests, initial
+  failure logs and concise measurement summary.
+RERUN.txt: tested and untested rerun paths, prerequisites and remaining work.
+changes.patch: differences against the original for existing and new text files
+  (large generated data/logs/report assets excluded; those are included in ZIP).
+original_file_hashes.json: SHA-256 hashes of every original file and whether
+  the delivered source differs. Use this to check preservation before merging.
+
+Verified here
+-------------
+NVC 1.23.0: all 256 images, 16384 hidden values, 2560 logits and 256 predictions.
+All match the official-course-verified reference. Label agreement is 253/256.
+All images take 25557 cycles from accepted start to valid, excluding debounce.
+Four negative checker cases each fail for the expected reason.
+Initialization-only numeric_std metavalue warnings remain before reset; no
+post-initialization warnings appear in the clean final run.
+
+Not verified here
+-----------------
+Vivado/XSim or GHDL execution; synthesis/implementation; board-default-duration
+simulation; timing closure; utilization; bitstream; physical board operation.
+Do not represent the report's estimates or placeholders as hardware measurements.
+The report intentionally does not write the partner's problems/solutions section.

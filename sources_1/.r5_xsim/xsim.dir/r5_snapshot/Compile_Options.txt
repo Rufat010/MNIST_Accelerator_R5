@@ -1,0 +1,1 @@
+"top_tb" -s "r5_snapshot" -f "C:\Users\ridva\Desktop\rufat_fpga\MNIST_Accelerator-R5-handoff\MNIST_Accelerator-R5\sources_1\.r5_xsim\xelab.f" 
